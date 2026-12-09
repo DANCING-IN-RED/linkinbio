@@ -107,7 +107,6 @@ export type SiteConfig = {
     ink: string;
   };
   sections: {
-    release: { kicker: string };
     gatherings: { title: string };
     community: {
       title: string;
@@ -119,6 +118,11 @@ export type SiteConfig = {
   release: Release;
   events: GatheringEvent[];
   community: CommunitySignup;
+  /**
+   * The artist's own profiles, shown together as one row at the top of the
+   * link list ("IN RED — Spotify, SoundCloud, Beatport").
+   */
+  artist: { name: string; links: Destination[] };
   /** The link list. Order here = order on the page. */
   links: LinkItem[];
   /** Profiles used for structured data (sameAs). Not rendered separately. */

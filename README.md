@@ -77,12 +77,13 @@ endpoint (Laylo, Mailchimp, etc.), build the form in
 
 ### Links
 
+- `artist`: IN RED's own profiles (Spotify, SoundCloud, Beatport), shown together as the first row.
 - `links`: the list of destinations. Their order in the file is their order on the page. Set `visible: false` to hide one without deleting it.
 - `profiles`: your profile URLs for search engines (structured data). Not shown on the page.
 
 ### Copy
 
-The kicker ("Latest confession"), the Inner Circle title, line and button text,
+The Inner Circle title, line and button text,
 the tagline and the copyright are in `site.ts` under `sections`, `tagline` and `footer`.
 
 ### Colours
@@ -91,7 +92,9 @@ There are only two, in `theme`, both sampled from your own assets:
 `background` (`#800B0D`) is the ground of The First Confession artwork, and
 `ink` (`#E1D8D8`) is the colour of the hand-drawn R mark. Secondary text and
 hairlines are mixed from those two. When the next release has a different
-cover, you can change `background` to that cover's ground colour.
+cover, you can change `background` to that cover's ground colour, and
+regenerate the paper grain to match it: edit `BASE` and `SPREAD` in
+`scripts/make-grain.mjs`, then run `node scripts/make-grain.mjs`.
 
 ---
 
@@ -230,8 +233,10 @@ src/
 ## Design system (summary)
 
 - **Colour:** two colours only, both from your own assets: the cover's crimson ground for the page and the R mark's pale rose for text. The cover sits on its own colour, so it has no visible frame.
-- **Type:** Instrument Sans (variable, self-hosted via `next/font`, OFL). Sentence case everywhere except the name. No micro-labels or section numbers.
-- **Scale:** 13px captions · 15px body · 18px links · 22px headings · fluid release title.
-- **Layout:** on mobile, a single column with the artwork full width. On desktop, the artwork holds the left of the screen while the right column scrolls beside it.
-- **Actions:** one filled button (Listen now), one outlined button (Join the Inner Circle) and a plain list of links separated by hairlines. No cards, shadows, gradients or rounded corners.
-- **Signature detail:** on load, the cover's drawing fades up out of the red ground. It uses opacity only, the artwork is never altered, and it is off under `prefers-reduced-motion`.
+- **Ground:** the page is the cover's paper: a fine grain matched to the grain measured on the artwork, plus two very soft patches like the painting's uneven wash (`src/assets/grain.png`, made by `scripts/make-grain.mjs`). The cover sits on top, untouched, so its edges dissolve into the page.
+- **Type:** Instrument Sans (variable, self-hosted via `next/font`, OFL). The release title is set in condensed capitals (the font's width axis at 75%) like a poster; everything else is sentence case. No micro-labels or section numbers.
+- **Scale:** 13px captions · 15px body · 18px links · 22px headings · fluid condensed release title.
+- **Layout:** on mobile, a single column on one left margin. The cover is sized so the title and "Listen now" fit on the first screen, even in Instagram's in-app browser. On desktop, the artwork holds the left of the screen while the right column scrolls beside it.
+- **Actions:** one filled button (Listen now), one outlined button (Join the Inner Circle) and a plain list of links. Each service appears once.
+- **Hand-drawn details:** dividers are slightly uneven drawn lines (three variants) and arrows are bowed strokes with round ends, echoing the ink on the cover. No cards, shadows or rounded corners.
+- **Signature detail:** on load, the cover's drawing fades up out of the red ground. Name, logo and text are there from the first frame. It uses opacity only, the artwork is never altered, and it is off under `prefers-reduced-motion`.

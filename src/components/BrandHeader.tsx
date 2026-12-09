@@ -13,9 +13,9 @@ export function BrandHeader({ className = "" }: { className?: string }) {
 
   return (
     <header
-      className={`gutter flex items-end justify-between gap-6 pt-[max(1.25rem,env(safe-area-inset-top))] pb-6 lg:pt-14 lg:pb-12 ${className}`}
+      className={`gutter flex items-end justify-between gap-6 pt-[max(1.25rem,env(safe-area-inset-top))] pb-5 lg:pt-14 lg:pb-12 ${className}`}
     >
-      <div className="settle min-w-0" style={{ ["--i" as string]: 0 }}>
+      <div className="min-w-0">
         <h1>
           {logo ? (
             <Image
@@ -39,10 +39,9 @@ export function BrandHeader({ className = "" }: { className?: string }) {
           alt={mark.alt}
           width={mark.width}
           height={mark.height}
-          sizes="72px"
+          sizes="64px"
           preload
-          className="settle h-16 w-auto shrink-0 lg:h-20"
-          style={{ ["--i" as string]: 1 }}
+          className="h-14 w-auto shrink-0 lg:h-20"
         />
       ) : null}
     </header>

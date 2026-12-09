@@ -49,7 +49,6 @@ export const site: SiteConfig = {
   },
 
   sections: {
-    release: { kicker: "Latest confession" },
     gatherings: { title: "Gatherings" },
     community: {
       title: "The Inner Circle",
@@ -135,22 +134,17 @@ export const site: SiteConfig = {
   },
 
   // ── Links (order here = order on page) ────────────────────────────────
+  // One row: the duo's own profiles.
+  artist: {
+    name: "IN RED",
+    links: [
+      { id: "artist-spotify", label: "Spotify", url: "https://open.spotify.com/artist/3cevZJwKC8Sx3EXg6mq3QS" },
+      { id: "artist-soundcloud", label: "SoundCloud", url: "https://soundcloud.com/in-red-284976248" },
+      { id: "artist-beatport", label: "Beatport", url: "https://www.beatport.com/artist/in-red/2379230" },
+    ],
+  },
+
   links: [
-    {
-      id: "link-in-red-spotify",
-      label: "IN RED on Spotify",
-      url: "https://open.spotify.com/artist/3cevZJwKC8Sx3EXg6mq3QS",
-    },
-    {
-      id: "link-soundcloud",
-      label: "SoundCloud",
-      url: "https://soundcloud.com/in-red-284976248",
-    },
-    {
-      id: "link-beatport",
-      label: "Beatport",
-      url: "https://www.beatport.com/artist/in-red/2379230",
-    },
     {
       id: "link-instagram",
       label: "Instagram",

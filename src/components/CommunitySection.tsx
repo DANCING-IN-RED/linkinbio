@@ -22,7 +22,7 @@ export function CommunitySection({
   if (!community.url) return null;
   return (
     <section id="inner-circle" aria-labelledby="inner-circle-title" className="gutter mt-14">
-      <div className="border-t border-rule pt-5">
+      <div className="rule-top pt-5">
         <h2 id="inner-circle-title" className="text-heading font-medium">
           {title}
         </h2>

@@ -25,10 +25,10 @@ export default function Page() {
           className="lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:justify-center lg:[grid-area:art]"
         />
         <div className="lg:[grid-area:body]">
-          <FeaturedRelease release={site.release} kicker={sections.release.kicker} />
+          <FeaturedRelease release={site.release} />
           <EventsSection events={site.events} title={sections.gatherings.title} />
           <CommunitySection community={site.community} {...sections.community} />
-          <EditorialLinkList links={site.links} />
+          <EditorialLinkList artist={site.artist} links={site.links} />
           <Footer copyright={site.footer.copyright} />
         </div>
       </main>
