@@ -1,5 +1,5 @@
-:HL["/dancing-in-red-links/_next/static/chunks/1pg_bynvrksbm.css","style"]
+:HL["/dancing-in-red-links/_next/static/chunks/22lm6m2hpt8xe.css","style"]
 :HL["/dancing-in-red-links/_next/static/media/0344c0a4a9df02b3-s.p.171shbaxyastj.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/dancing-in-red-links/_next/static/media/82a479d98881992e-s.p.24ik8ds6mfy86.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"GCHEZFFHo1RBS3OXTEuKh","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"3bT50J1JKdpxxfesa1KRO","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

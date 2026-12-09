@@ -95,22 +95,32 @@ cover, you can change `background` to that cover's ground colour.
 
 ---
 
-## Replacing the logo and artwork
+## Logo and artwork
 
-The repository has no brand files yet. Until you add them, the page:
+**The R logo.** The original files are in `brand/` (not published):
 
-- **sets the name as type.** To use the official logo, add it as
-  `public/brand/dancing-in-red-logo.svg` (SVG preferred) and set `logo` in `site.ts`.
-  The commented example there shows the format.
-- **loads the cover from Apple Music's CDN** (1400×1400). Put the original file at
-  `public/releases/the-first-confession.jpg` and set
-  `release.artwork.src = "/releases/the-first-confession.jpg"` with the correct width and height.
-- **loads the "R" mark (top right) from Komi's CDN.** Copy the original to
-  `public/brand/mark.png` and update `mark.src`. **Komi will stop serving it if the Komi account closes.**
+| File | Use |
+|---|---|
+| `logo-r-black.webp` | master shape (transparent) |
+| `logo-r-red.webp` | official red `#9B0B00` (transparent); used for the favicon |
+| `logo-r-pale-on-white.jpg` | official pale `#E1D9D7` on white |
+| `logo-r-pale.png` | pale on transparent: the master shape filled with `#E1D9D7`, for dark or red grounds |
+
+The page uses `public/brand/mark.png` (the pale version at 1000px), the favicon
+is `src/app/icon.png` (the red version), and the iPhone home-screen icon is
+`src/app/apple-icon.png` (the pale version on the cover red). If you get an SVG
+of the logo, replace `mark.png` and update `mark` in `site.ts`.
+
+**The name.** "DANCING IN RED" is set in type next to the logo. If there is a
+separate wordmark file, add it to `public/brand/` and set `logo` in `site.ts`;
+it then replaces the typeset name.
+
+**The cover.** It currently loads from Apple Music's CDN in the size each screen
+needs. To use the original file, put it at `public/releases/the-first-confession.jpg`
+(about 1600px), set `release.artwork.src = "/releases/the-first-confession.jpg"`
+and set the width and height to match.
 
 Images are never cropped: the cover is shown at its own aspect ratio.
-
-The favicon is `src/app/icon.svg`, a plain square in the cover's red. Replace it with a real brand icon when you have one.
 
 ---
 
@@ -144,9 +154,8 @@ CDNs that host the artwork for the right size instead (Apple Music artwork is
 served as WebP at the width the screen needs). Files in `public/` are served
 as-is, so export a local cover at about 1600px.
 
-**Komi blocks its images from being shown on other sites**, so the R mark must
-be a local file (`public/brand/mark.png`). Don't point `mark.src` at
-`cdn.komi.io`.
+Komi blocks its images from being shown on other sites, so never point
+an image at `cdn.komi.io`.
 
 ## Hosting at dancinginred.com/links (later)
 
@@ -186,7 +195,8 @@ src/
     layout.tsx        font, metadata, theme colours, analytics
     page.tsx          layout (mobile column / desktop two columns) + JSON-LD
     globals.css       design tokens, type scale, interaction + motion
-    icon.svg          favicon (placeholder)
+    icon.png          favicon (red R logo)
+    apple-icon.png    iPhone home-screen icon
   content/
     site.ts           ← all content
     types.ts          content model

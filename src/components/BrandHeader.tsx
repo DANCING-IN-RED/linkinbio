@@ -39,9 +39,9 @@ export function BrandHeader({ className = "" }: { className?: string }) {
           alt={mark.alt}
           width={mark.width}
           height={mark.height}
-          sizes="40px"
+          sizes="72px"
           preload
-          className="settle h-[3.75rem] w-auto shrink-0 lg:h-[4.5rem]"
+          className="settle h-16 w-auto shrink-0 lg:h-20"
           style={{ ["--i" as string]: 1 }}
         />
       ) : null}

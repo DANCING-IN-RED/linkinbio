@@ -6,12 +6,12 @@
  * Two colours, both taken from brand assets and injected on <html> from
  * src/content/site.ts (theme):
  *   --c-bg   the ground of The First Confession artwork
- *   --c-ink  the hand-drawn R mark
+ *   --c-ink  the official pale colour of the R logo
  * Everything else is mixed from those two.
  */
 :root {
   --c-bg: #800b0d;
-  --c-ink: #e1d8d8;
+  --c-ink: #e1d9d7;
   --c-muted: color-mix(in srgb, var(--c-ink) 76%, var(--c-bg)); /* ≥ 4.5:1 */
   --c-rule: color-mix(in srgb, var(--c-ink) 26%, var(--c-bg));
 

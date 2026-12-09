@@ -28,24 +28,24 @@ export const site: SiteConfig = {
   // logo: { src: "/brand/dancing-in-red-logo.svg", width: 1200, height: 300, alt: "DANCING IN RED" },
   logo: null,
 
-  // The hand-drawn "R" mark with an eye, as used on the current Komi page.
-  // TODO(confirm): is this the DANCING IN RED mark or the IN RED mark?
-  // TODO(asset): drop the original file at public/brand/mark.png. Until that
-  // file exists the header simply leaves the mark out. (Must be local: Komi
-  // blocks its images on other sites.) Update width/height if they differ.
+  // The DANCING IN RED "R" logo, pale version for the red page.
+  // Made from brand/logo-r-black.webp (exact shape) filled with the official
+  // pale colour #E1D9D7. Originals live in /brand.
   mark: {
     src: "/brand/mark.png",
-    width: 4729,
-    height: 8352,
+    width: 566,
+    height: 1000,
     alt: "",
   },
 
   // Both colours come from the brand's own assets:
-  //   background = ground of The First Confession artwork (sampled)
-  //   ink        = colour of the hand-drawn R mark (sampled)
+  //   background = ground of The First Confession artwork (sampled), so the
+  //                cover sits on the page without a visible edge
+  //   ink        = the official pale colour of the R logo
+  // (The red R logo uses #9B0B00 — the official red, used for the favicon.)
   theme: {
     background: "#800B0D",
-    ink: "#E1D8D8",
+    ink: "#E1D9D7",
   },
 
   sections: {
