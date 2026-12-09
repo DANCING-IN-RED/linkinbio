@@ -1,4 +1,4 @@
-:HL["/dancing-in-red-links/_next/static/chunks/22lm6m2hpt8xe.css","style"]
+:HL["/linkinbio/_next/static/chunks/15gumrlpuij8y.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"3bT50J1JKdpxxfesa1KRO","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"cX4SXKR-4APO9rDJhA08n","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

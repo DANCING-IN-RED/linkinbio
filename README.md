@@ -126,26 +126,32 @@ Images are never cropped: the cover is shown at its own aspect ratio.
 
 ## Hosting on GitHub Pages
 
+Target address: **https://dancinginred.com/linkinbio**
+
 The site is a static export (`output: "export"` in `next.config.ts`):
-`npm run build` writes plain files to `out/`. No server is needed.
+`npm run build` writes plain files to `out/`, and no server is needed.
+`npm run build:pages` builds it for the path `/linkinbio` into `docs/`
+(with `.nojekyll`).
 
-A GitHub *project* page lives under a sub-path
-(`https://<user>.github.io/dancing-in-red-links/`), so the build needs that
-path as `NEXT_PUBLIC_BASE_PATH`.
+### Setup (one time)
 
-**Option A: build into `docs/` (same as the tennis app)**
+1. Create a free GitHub **organization** called `dancinginred`. Add Tim as a member.
+2. In that organization, create an empty repository called **`linkinbio`**.
+3. Push this project to it:
+   ```bash
+   git remote add origin https://github.com/dancinginred/linkinbio.git
+   git push -u origin main
+   ```
+4. In the repository, go to Settings → Pages → Source: *Deploy from a branch*, then pick branch `main` and folder `/docs`.
+
+The site is then live at `https://dancinginred.github.io/linkinbio/`.
+
+### Updating
 
 ```bash
-npm run build:pages        # builds with base path /dancing-in-red-links → docs/ (+ .nojekyll)
-git add docs && git commit -m "Build site" && git push
+npm run build:pages
+git add -A && git commit -m "Update links" && git push
 ```
-
-In the repository, go to Settings → Pages → Source: *Deploy from a branch*, then pick branch `main` and folder `/docs`.
-If the repository has a different name, run
-`NEXT_PUBLIC_BASE_PATH=/<repo-name> npm run build:pages`.
-
-**Option B: a GitHub Actions workflow** builds the site on every push, so
-`docs/` doesn't need to be committed. In that case set Settings → Pages → Source: *GitHub Actions*.
 
 ### Images on a static host
 
@@ -157,16 +163,25 @@ as-is, so export a local cover at about 1600px.
 Komi blocks its images from being shown on other sites, so never point
 an image at `cdn.komi.io`.
 
-## Hosting at dancinginred.com/links (later)
+## Moving to dancinginred.com/linkinbio (later)
 
-`dancinginred.com` currently shows a "Launching soon" page on GoDaddy Website Builder.
-Nothing here touches DNS. When you're ready, pick one of these:
+GitHub serves an organization's project pages under the organization's
+custom domain. Once `dancinginred.com` is attached to the organization, the
+`linkinbio` repository appears at `dancinginred.com/linkinbio` automatically,
+with no rebuild needed, because the path is already `/linkinbio`.
 
-- **Build with `NEXT_PUBLIC_BASE_PATH=/links`** and place the contents of `out/` in the `/links` folder of whatever hosts the main site.
-- **Use a subdomain:** point `links.dancinginred.com` at GitHub Pages with a CNAME record and a `public/CNAME` file, build with an empty base path, then redirect `/links` to it.
+1. Create a repository `dancinginred.github.io` in the organization. This becomes the root of `dancinginred.com` (the future main website; even a single holding page will do).
+2. In that repository, go to Settings → Pages → Custom domain and enter `dancinginred.com`. Turn on "Enforce HTTPS" once it's offered.
+3. At the domain's DNS provider, add these records:
+   - `A` records for `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - `CNAME` for `www` → `dancinginred.github.io`
+4. Optionally, verify the domain under the organization's Settings → Pages to protect it from takeover.
 
-Update `NEXT_PUBLIC_SITE_URL` if the final address differs from
-`https://dancinginred.com/links`. Then update the Instagram bio link.
+**This replaces the current GoDaddy "Launching soon" page** on dancinginred.com.
+Plan that switch deliberately.
+
+The canonical URL in `site.ts` is already `https://dancinginred.com/linkinbio`.
+After the move, update the Instagram bio link.
 
 ---
 

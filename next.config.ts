@@ -8,8 +8,8 @@ import type { NextConfig } from "next";
  *    remote image CDNs for the right size instead of Next's optimiser.
  *
  * NEXT_PUBLIC_BASE_PATH sets the sub-path the site is served from, e.g.
- *   /dancing-in-red-links   (GitHub project page: <user>.github.io/dancing-in-red-links)
- *   /links                  (later: dancinginred.com/links)
+ *   /linkinbio   → dancinginred.github.io/linkinbio now,
+ *                  dancinginred.com/linkinbio once the domain points at GitHub
  * Leave it empty for a root domain.
  */
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || undefined;

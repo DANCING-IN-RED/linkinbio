@@ -21,7 +21,7 @@ export function formatDotted(iso: string) {
 }
 
 /**
- * Prefixes local /public paths with the base path (e.g. "/links") so images
+ * Prefixes local /public paths with the base path (e.g. "/linkinbio") so images
  * keep working when the page is served from a sub-path. Remote URLs pass through.
  */
 export function assetSrc(src: string) {

@@ -18,7 +18,7 @@ import type { SiteConfig } from "./types";
 export const site: SiteConfig = {
   name: "DANCING IN RED",
   // Where this page will live. Used for canonical + social previews.
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://dancinginred.com/links",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://dancinginred.com/linkinbio",
   description:
     "DANCING IN RED — independent record label, music and gatherings. Home of IN RED.",
   tagline: "Independent record label / Music / Gatherings",
