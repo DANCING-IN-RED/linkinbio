@@ -50,7 +50,7 @@ export function FeaturedRelease({ release }: { release: Release }) {
 
   return (
     <section aria-labelledby="release-title" className="gutter pt-5 lg:pt-0">
-      <h2 id="release-title" className="text-title font-semibold uppercase text-balance [font-stretch:75%]">
+      <h2 id="release-title" className="font-display text-title uppercase text-balance">
         {release.title}
       </h2>
       <p className="mt-2.5 text-body">

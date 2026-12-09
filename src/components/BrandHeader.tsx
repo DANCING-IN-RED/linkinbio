@@ -27,7 +27,7 @@ export function BrandHeader({ className = "" }: { className?: string }) {
               className="h-auto w-full max-w-[15rem]"
             />
           ) : (
-            <span className="block text-body font-medium uppercase tracking-[0.1em]">{name}</span>
+            <span className="block font-display text-heading uppercase">{name}</span>
           )}
         </h1>
         <p className="mt-1 text-small text-muted">{tagline}</p>

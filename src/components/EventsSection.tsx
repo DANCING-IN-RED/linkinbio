@@ -11,7 +11,7 @@ export function EventsSection({ events, title }: { events: GatheringEvent[]; tit
 
   return (
     <section id="gatherings" aria-labelledby="gatherings-title" className="gutter mt-14">
-      <h2 id="gatherings-title" className="border-t border-rule pt-5 text-heading font-medium">
+      <h2 id="gatherings-title" className="border-t border-rule pt-5 font-display text-heading">
         {title}
       </h2>
       <ol className="mt-3">

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { CSSProperties } from "react";
 import { Instrument_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { site } from "@/content/site";
 import { AnalyticsScript } from "@/components/AnalyticsScript";
 import { OutboundTracker } from "@/components/OutboundTracker";
@@ -11,6 +12,15 @@ const sans = Instrument_Sans({
   variable: "--font-instrument-sans",
   subsets: ["latin", "latin-ext"],
   axes: ["wdth"],
+  display: "swap",
+});
+
+// Header and title face: ATP Casualte Heavy (Typeparties), the brand's own
+// display font. Subset to Latin from the supplied OTF; see README.
+const display = localFont({
+  src: "../fonts/atp-casualte-heavy.woff2",
+  variable: "--font-casualte",
+  weight: "850",
   display: "swap",
 });
 
@@ -64,7 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${sans.variable} antialiased`}
+      className={`${sans.variable} ${display.variable} antialiased`}
       style={themeVars}
     >
       <body className="min-h-dvh bg-bg text-ink">

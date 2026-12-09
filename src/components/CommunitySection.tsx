@@ -23,7 +23,7 @@ export function CommunitySection({
   return (
     <section id="inner-circle" aria-labelledby="inner-circle-title" className="gutter mt-14">
       <div className="rule-top pt-5">
-        <h2 id="inner-circle-title" className="text-heading font-medium">
+        <h2 id="inner-circle-title" className="font-display text-heading">
           {title}
         </h2>
         {line ? <p className="mt-1.5 text-muted">{line}</p> : null}

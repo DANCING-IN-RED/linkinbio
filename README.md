@@ -234,7 +234,7 @@ src/
 
 - **Colour:** two colours only, both from your own assets: the cover's crimson ground for the page and the R mark's pale rose for text. The cover sits on its own colour, so it has no visible frame.
 - **Ground:** the page is the cover's paper: a fine grain matched to the grain measured on the artwork, plus two very soft patches like the painting's uneven wash (`src/assets/grain.png`, made by `scripts/make-grain.mjs`). The cover sits on top, untouched, so its edges dissolve into the page.
-- **Type:** Instrument Sans (variable, self-hosted via `next/font`, OFL). The release title is set in condensed capitals (the font's width axis at 75%) like a poster; everything else is sentence case. No micro-labels or section numbers.
+- **Type:** two faces. **ATP Casualte Heavy** (Typeparties) is the brand's header and title font: the name in the header, the release title (in capitals) and the section headings. It's self-hosted from `src/fonts/atp-casualte-heavy.woff2`, a Latin subset made from the supplied OTF with `pyftsubset` (fonttools). Everything else is **Instrument Sans** (variable, self-hosted via `next/font`, OFL), in sentence case. No micro-labels or section numbers.
 - **Scale:** 13px captions · 15px body · 18px links · 22px headings · fluid condensed release title.
 - **Layout:** on mobile, a single column on one left margin. The cover is sized so the title and "Listen now" fit on the first screen, even in Instagram's in-app browser. On desktop, the artwork holds the left of the screen while the right column scrolls beside it.
 - **Actions:** one filled button (Listen now), one outlined button (Join the Inner Circle) and a plain list of links. Each service appears once.
