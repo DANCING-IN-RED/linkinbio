@@ -135,16 +135,16 @@ The site is a static export (`output: "export"` in `next.config.ts`):
 
 ### Setup (one time)
 
-1. Create a free GitHub **organization** called `dancinginred`. Add Tim as a member.
+1. Create a free GitHub **organization** called `DANCING-IN-RED`. Add Tim as a member.
 2. In that organization, create an empty repository called **`linkinbio`**.
 3. Push this project to it:
    ```bash
-   git remote add origin https://github.com/dancinginred/linkinbio.git
+   git remote add origin https://github.com/DANCING-IN-RED/linkinbio.git
    git push -u origin main
    ```
 4. In the repository, go to Settings → Pages → Source: *Deploy from a branch*, then pick branch `main` and folder `/docs`.
 
-The site is then live at `https://dancinginred.github.io/linkinbio/`.
+The site is then live at `https://dancing-in-red.github.io/linkinbio/`.
 
 ### Updating
 
@@ -170,11 +170,11 @@ custom domain. Once `dancinginred.com` is attached to the organization, the
 `linkinbio` repository appears at `dancinginred.com/linkinbio` automatically,
 with no rebuild needed, because the path is already `/linkinbio`.
 
-1. Create a repository `dancinginred.github.io` in the organization. This becomes the root of `dancinginred.com` (the future main website; even a single holding page will do).
+1. Create a repository `dancing-in-red.github.io` in the organization. This becomes the root of `dancinginred.com` (the future main website; even a single holding page will do).
 2. In that repository, go to Settings → Pages → Custom domain and enter `dancinginred.com`. Turn on "Enforce HTTPS" once it's offered.
 3. At the domain's DNS provider, add these records:
    - `A` records for `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - `CNAME` for `www` → `dancinginred.github.io`
+   - `CNAME` for `www` → `dancing-in-red.github.io`
 4. Optionally, verify the domain under the organization's Settings → Pages to protect it from takeover.
 
 **This replaces the current GoDaddy "Launching soon" page** on dancinginred.com.
