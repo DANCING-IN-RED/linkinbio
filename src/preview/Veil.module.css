@@ -1,0 +1,88 @@
+.stage {
+  --gap: min(13rem, 54vw);
+  --open: min(23rem, 88vw);
+  --ivory: #f1e9dc;
+  --ease: cubic-bezier(0.3, 0, 0.1, 1);
+  position: relative;
+  min-height: 100svh;
+  background: #070203;
+  color: var(--ivory);
+  font-family: var(--font-text), sans-serif;
+  font-stretch: 112%;
+  overflow-x: clip;
+}
+.stage a, .stage button { color: inherit; }
+
+/* The two curtains. 100lvh so in-app browser bars never resize them. */
+.velvet { position: fixed; inset: 0 0 auto; height: 100lvh; overflow: hidden; pointer-events: none; }
+.left, .right {
+  position: absolute; top: 0; height: 100%; max-width: none;
+  width: max(94.2lvh, calc(50vw - var(--gap) / 2 + 3vw));
+  object-fit: cover;
+  transition: translate 1100ms var(--ease);
+}
+.left { right: calc(50% + var(--gap) / 2 - 1.2rem); object-position: 100% 50%; }
+.right { left: calc(50% + var(--gap) / 2 - 1.2rem); object-position: 0 50%; }
+.stage:not([data-view="home"]) .left { translate: calc((var(--gap) - var(--open)) / 2) 0; }
+.stage:not([data-view="home"]) .right { translate: calc((var(--open) - var(--gap)) / 2) 0; }
+
+.gap { display: grid; justify-items: center; min-height: 100svh; }
+.home, .room {
+  grid-area: 1 / 1;
+  display: flex; flex-direction: column; align-items: center;
+  width: var(--gap); min-height: 100svh;
+  padding: max(2rem, 8.5svh) 0 max(1.5rem, calc(4.5svh + env(safe-area-inset-bottom)));
+  text-align: center;
+  opacity: 0; visibility: hidden;
+  transition: opacity 260ms ease, visibility 0s 260ms;
+}
+.home[data-on="true"], .room[data-on="true"] { opacity: 1; visibility: visible; transition: opacity 700ms ease 320ms, visibility 0s; }
+.room { width: calc(var(--open) - 2rem); justify-content: center; }
+
+.head { display: grid; justify-items: center; }
+.mark { height: clamp(4.5rem, 13svh, 7rem); width: auto; }
+.name { margin-top: clamp(1rem, 2.6svh, 1.5rem); font-family: var(--font-casualte); font-size: 1.3125rem; line-height: 1; letter-spacing: 0.02em; }
+
+.menu { margin-block: auto; padding-block: 1rem; display: grid; justify-items: center; }
+.menu a, .links a, .back {
+  display: grid; place-items: center; min-height: clamp(2.75rem, 6.4svh, 3.375rem);
+  padding-inline: 0.75rem;
+  font-size: 1.1875rem; font-weight: 400; letter-spacing: -0.005em;
+  transition: opacity 300ms ease;
+}
+@media (hover: hover) { .menu:has(a:hover) a:not(:hover), .links:has(a:hover) a:not(:hover) { opacity: 0.45; } }
+.menu .address { font-size: 0.9375rem; font-stretch: 100%; }
+
+.socials { display: flex; justify-content: center; }
+.socials a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; opacity: 0.72; transition: opacity 300ms ease; }
+@media (hover: hover) { .socials a:hover { opacity: 1; } }
+.socials svg { width: 1.0625rem; height: 1.0625rem; }
+
+.release { display: grid; justify-items: center; }
+.release + .release { margin-top: 4rem; }
+.cover { width: min(100%, 40svh); height: auto; }
+.photo { width: auto; height: min(40svh, 22rem); }
+.title { margin-top: 1.5rem; font-family: var(--font-casualte); font-size: 1.75rem; line-height: 1; text-transform: uppercase; }
+.meta { margin-top: 0.625rem; font-size: 0.875rem; opacity: 0.75; }
+.links { margin-top: 0.875rem; }
+.links a { font-size: 1.0625rem; min-height: 2.75rem; }
+.back { margin-top: 0.75rem; font-size: 0.875rem; opacity: 0.7; cursor: pointer; min-height: 2.75rem; }
+@media (hover: hover) { .back:hover { opacity: 1; } }
+
+@media (min-width: 48rem) {
+  .stage { --gap: 15.5rem; --open: 26rem; }
+}
+
+/* Arrival: the curtain parts once and the mark comes out of the dark. */
+@media (prefers-reduced-motion: no-preference) {
+  .left { animation: part-left 1900ms var(--ease) backwards; }
+  .right { animation: part-right 1900ms var(--ease) backwards; }
+  .mark { animation: emerge 1500ms ease 350ms backwards; }
+  .name, .menu, .socials { animation: emerge 900ms ease 650ms backwards; }
+}
+@keyframes part-left { from { translate: calc(var(--gap) * 0.36) 0; } }
+@keyframes part-right { from { translate: calc(var(--gap) * -0.36) 0; } }
+@keyframes emerge { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .left, .right, .home, .room { transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+}

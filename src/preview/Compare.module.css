@@ -1,0 +1,12 @@
+/* Each frame is a real 390 x 844 or 1440 x 900 page, scaled down to fit. */
+.page { min-height: 100vh; padding: 2rem; background: #1b1b1b; color: #ddd; container-type: inline-size; }
+.row + .row { margin-top: 3rem; }
+.row h2 { margin-bottom: 0.75rem; font-size: 1rem; }
+.row a { text-decoration: underline; text-underline-offset: 0.2em; }
+/* phone 390 + gap 40 + desktop 1351 (900 scaled to 844) = 1781 */
+.pair { --k: min(1, calc(100cqw / 1781px)); display: flex; gap: calc(40px * var(--k)); height: calc(844px * var(--k)); }
+.phone { width: calc(390px * var(--k)); overflow: hidden; }
+.desktop { width: calc(1351px * var(--k)); overflow: hidden; }
+.pair iframe { border: 0; transform-origin: 0 0; }
+.phone iframe { width: 390px; height: 844px; transform: scale(var(--k)); }
+.desktop iframe { width: 1440px; height: 900px; transform: scale(calc(var(--k) * 0.9378)); }
