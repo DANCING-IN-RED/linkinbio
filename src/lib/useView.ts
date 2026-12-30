@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 
-export type View = "music" | "gatherings" | "about" | "discography" | "tour-dates";
+export type View = "about" | "discography";
 
 const subscribe = (cb: () => void) => {
   window.addEventListener("hashchange", cb);
@@ -15,7 +15,7 @@ const subscribe = (cb: () => void) => {
 const read = () => window.location.hash.slice(1).replace(/^in-red$/, "about"); // #in-red was About's first address
 
 /**
- * Which room is open, kept in the address (#music) so the phone's own back
+ * Which room is open, kept in the address (#about) so the phone's own back
  * gesture works and a room can be linked to directly.
  */
 export function useView(rooms: View[]) {
@@ -23,6 +23,7 @@ export function useView(rooms: View[]) {
   const view = rooms.find((r) => r === hash) ?? null;
   const entered = useRef(false);
   const last = useRef<View | null>(null);
+  const left = useRef(0); // how far down the front page was when a room was opened
 
   const close = useCallback(() => {
     if (entered.current) window.history.back();
@@ -37,7 +38,7 @@ export function useView(rooms: View[]) {
     if (view !== last.current) {
       const target = view ? `[data-room="${view}"] h2` : `[data-open="${last.current}"]`;
       document.querySelector<HTMLElement>(target)?.focus({ preventScroll: true });
-      window.scrollTo(0, 0);
+      window.scrollTo(0, view ? 0 : left.current);
       last.current = view;
     }
     if (!view) return;
@@ -46,12 +47,13 @@ export function useView(rooms: View[]) {
     return () => window.removeEventListener("keydown", onKey);
   }, [view, close]);
 
-  /** Props for a menu word that opens a room. */
+  /** Props for a link that opens a room. */
   const open = (v: View) => ({
     href: `#${v}`,
     "data-open": v,
     onClick: () => {
       entered.current = true;
+      left.current = window.scrollY;
     },
   });
 

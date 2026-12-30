@@ -2,6 +2,7 @@ import assembly from "@/images/assembly-2-0.webp";
 import honey from "@/images/dont-be-afraid-honey.webp";
 import duo from "@/images/in-red.webp";
 import leo from "@/images/leo-bakiri.webp";
+import kiku from "@/images/live-at-kiku-room.webp";
 import eyes from "@/images/my-eyes-your-eyes.webp";
 import confession from "@/images/the-first-confession.webp";
 import tiedUp from "@/images/tied-up.webp";
@@ -14,24 +15,27 @@ export const site: SiteConfig = {
   description: "DANCING IN RED — independent record label, music and gatherings. Home of IN RED.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://dancinginred.com/linkinbio",
 
-  // false takes an item off the menu.
-  // Gatherings and Tour Dates also stay off by themselves while nothing is coming up.
+  // The bars at the bottom. false takes one off.
   menu: {
-    music: true,
-    gatherings: true,
     innerCircle: true,
     contact: true,
 
     about: true,
     discography: true,
-    tourDates: true,
     bookings: true,
     pressKit: true,
   },
 
-  // One small line under the menu. null = off.
-  // e.g. { label: "The First Confession — Listen Now", url: "#music" }
-  featured: null,
+  // Plays silently at the top, in a loop.
+  film: { video: "kiku-room.mp4", poster: "kiku-room.webp" },
+
+  live: {
+    title: "Live at Kiku Room",
+    detail: "The First Confession release party, San Diego",
+    tag: "Full set",
+    cover: { image: kiku, alt: "IN RED behind the decks at Kiku Room, seen over the crowd" },
+    url: "https://www.youtube.com/watch?v=yTGn6Jx0Rlk",
+  },
 
   innerCircle: "https://chat.whatsapp.com/Lu3oDJZGKNl9xspcuvYAv6",
   email: "confess@dancinginred.com",
@@ -40,21 +44,23 @@ export const site: SiteConfig = {
   // The PDF on Google Drive. It must be shared with "Anyone with the link".
   pressKit: "https://drive.google.com/file/d/1yvJDILu6SnGYgni019SYtkpVmOqVxCtS/view",
 
-  // The icons at the bottom.
+  // Under the film.
   socials: {
     instagram: "https://www.instagram.com/dancinginredofficial/",
     spotify: "https://open.spotify.com/artist/3cevZJwKC8Sx3EXg6mq3QS",
     soundcloud: "https://soundcloud.com/in-red-284976248",
+    youtube: "https://www.youtube.com/@dancinginredofficial",
     beatport: "https://www.beatport.com/artist/in-red/2379230",
   },
 
-  // Newest first.
+  // Newest first. The first one is shown large, the next two small, all of them in Discography.
   releases: [
     {
       title: "The First Confession",
       artist: "Tim Parelias, Leo Bakiri, IN RED",
       date: "2026-11-27",
       catalogue: "DIR001",
+      tag: "Out now",
       cover: {
         image: confession,
         alt: "The First Confession cover by Ayfer Kalsın: hand-drawn eyes on fine threads rise from red lips toward a red heart",
@@ -65,7 +71,6 @@ export const site: SiteConfig = {
         youtubeMusic: "https://music.youtube.com/watch?v=pJW8aOqnnzE",
         beatport: "https://www.beatport.com/release/the-first-confession/7630519",
       },
-      showIn: ["music", "discography"],
     },
     {
       title: "Don’t Be Afraid, Honey",
@@ -77,7 +82,6 @@ export const site: SiteConfig = {
         appleMusic: "https://music.apple.com/us/album/dont-be-afraid-honey-single/6812822152",
         beatport: "https://www.beatport.com/release/dont-be-afraid-honey/7479419",
       },
-      showIn: ["discography"],
     },
     {
       title: "My Eyes Your Eyes",
@@ -90,7 +94,6 @@ export const site: SiteConfig = {
         appleMusic: "https://music.apple.com/us/album/my-eyes-your-eyes-single/6778115352",
         beatport: "https://www.beatport.com/release/my-eyes-your-eyes/7039303",
       },
-      showIn: ["discography"],
     },
     {
       title: "Smooth Criminal",
@@ -103,7 +106,6 @@ export const site: SiteConfig = {
         appleMusic: "https://music.apple.com/us/album/smooth-criminal/6771956916?i=6771957463",
         beatport: "https://www.beatport.com/release/assembly-20/6968443",
       },
-      showIn: ["discography"],
     },
     {
       title: "Tied Up",
@@ -116,10 +118,10 @@ export const site: SiteConfig = {
         appleMusic: "https://music.apple.com/us/album/tied-up-single/1825187054",
         beatport: "https://www.beatport.com/release/tied-up/4816950",
       },
-      showIn: ["discography"],
     },
   ],
 
+  // Dates show under the music as soon as there is one, soonest first.
   // Events by DANCING IN RED. Shape: see Event in types.ts.
   gatherings: [],
 
@@ -140,7 +142,6 @@ export const site: SiteConfig = {
       soundcloud: "https://soundcloud.com/in-red-284976248",
       beatport: "https://www.beatport.com/artist/in-red/2379230",
     },
-    live: { label: "Live at Kiku Room", url: "https://www.youtube.com/watch?v=yTGn6Jx0Rlk" },
     artists: [
       {
         name: "Leo Bakiri",

@@ -16,3 +16,8 @@ export function longDate(date: string) {
     timeZone: "UTC",
   });
 }
+
+/** "2027-02-14" → "14 Feb" */
+export function shortDate(date: string) {
+  return new Date(`${date}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+}

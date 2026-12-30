@@ -26,15 +26,16 @@ Two colours only: black and the logo's red. Open `src/content/site.ts`:
 
 | To… | Change |
 | --- | --- |
-| add a release | copy a block in `releases` (newest first), put the cover in `src/images/` (WebP, about 800px) and import it at the top. `showIn: ["music"]` is the label's catalogue, `["discography"]` is IN RED's, on any label. Use both for an IN RED release on DANCING IN RED. |
+| add a release | copy a block in `releases` (newest first), put the cover in `src/images/` (WebP, about 800px) and import it at the top. The first release is shown large, the next two small, all of them in Discography. `tag` is the sticker, e.g. "Out now". |
 | change a streaming link | the `links` of that release |
-| add a gathering or a tour date | `gatherings` (events by the label) or `tourDates` (IN RED performances): `{ name: "…", date: "2027-02-14", venue: "…", city: "City, Country", link: { label: "Tickets", url: "https://…" } }`. `name` and `link` are optional. The menu item appears with the first date, and a date leaves by itself the day after. |
+| add a gathering or a tour date | `gatherings` (events by the label) or `tourDates` (IN RED performances): `{ name: "…", date: "2027-02-14", venue: "…", city: "City, Country", link: { label: "Tickets", url: "https://…" } }`. `name` and `link` are optional. It shows under the live set, soonest first, and leaves by itself the day after. |
+| change the live set | `live` (`null` is off) |
+| change the film at the top | put a silent MP4 (portrait, 10 to 15 seconds, under 2 MB) and its first frame as WebP in `public/`, and name them in `film`. Now: 13 seconds of "Kiku Set Pick 4". |
 | replace the press kit | in Google Drive, right-click the PDF → Manage versions → Upload new version: the link stays the same. For a different file, change `pressKit` and share the file with "Anyone with the link". |
 | change the email or the booking subject | `email`, `bookings` |
 | change the WhatsApp invite | `innerCircle` |
 | change photographs | replace the file in `src/images/` under the same name |
-| turn a menu item on or off | `menu` |
-| show or change the announcement | `featured` (`null` is off) |
+| take a bar off | `menu` |
 
 Only add real links. After a change, run `npm run build:pages`, commit and push.
 

@@ -1,85 +1,139 @@
 /*
- * Two colours only: --black and --red.
- * --w     width of the logo, and of the picture that takes its place
- * --left  where it stands, from the left
- * --top   where it stands, from the top
- * --rows  menu lines in the longer column (set by the page), so the logo is as
- *         large as the screen allows with everything still on it
+ * Two colours only: --black and --red. The page is black; whatever can be
+ * pressed is a block of red with black on it, cut like the logo.
  */
-.stage {
-  --edge: clamp(1.25rem, 7vw, 1.75rem);
-  --header: clamp(2rem, 10.8vw, 2.75rem);
-  --link: clamp(1.625rem, 8vw, 2.125rem);
-  --col: min(100vw - 2 * var(--edge), 30rem);
-  --gap: clamp(1rem, 3svh, 2rem);
-  --top: calc(max(1rem, 4svh) + env(safe-area-inset-top));
-  --bottom: calc(max(0.5rem, 1.5svh) + env(safe-area-inset-bottom));
-  --w: max(7.5rem, min(var(--col), 100svh - var(--top) - var(--gap) - var(--bottom) - var(--header) - 6.25rem - var(--rows) * 2.75rem));
-  --left: calc((100vw - var(--col)) / 2);
-  position: relative;
-  min-height: 100svh;
-  overflow: clip;
-}
-
-/* ── The logo ──────────────────────────────────────────────────────── */
-
-.opening {
-  position: absolute;
-  z-index: 1;
-  left: var(--left);
-  top: var(--top);
-  width: var(--w);
-  aspect-ratio: 1;
-  overflow: hidden;
-  pointer-events: none;
-}
-.logo {
-  width: 100%;
-  height: 100%;
-  transition: translate 950ms cubic-bezier(0.45, 0, 0.1, 1);
-}
-.stage:is([data-view="music"], [data-view="about"], [data-view="discography"]) .logo {
-  translate: -101% 0;
-}
-
-/* ── Rooms: the menu is one, and only one is open ──────────────────── */
-
+.front,
 .room {
+  --edge: clamp(1rem, 5vw, 1.5rem);
+  --cut: 0.375rem;
+  --bottom: calc(max(1.25rem, 3svh) + env(safe-area-inset-bottom));
   display: none;
   min-height: 100svh;
-  flex-direction: column;
-  padding: var(--top) var(--left) 0;
 }
+.front[data-on="true"],
 .room[data-on="true"] {
-  display: flex;
+  display: block;
 }
-.spread {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--gap);
+
+/* ── Film and logo ─────────────────────────────────────────────────── */
+
+.hero {
+  position: relative;
+  height: min(66svh, 125vw);
+  overflow: hidden;
 }
-.spread + .spread {
-  margin-top: 3.5rem;
+.film,
+.film video {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
-.slot {
-  flex: none;
-  width: var(--w);
+.film video {
+  object-fit: cover;
+  object-position: 50% 0;
 }
-div.slot {
-  aspect-ratio: 1;
+@media (min-aspect-ratio: 1) and (max-width: 63.99rem) {
+  .film video {
+    object-position: 50% 44%; /* a phone on its side: the booth, not the ceiling */
+  }
+}
+/* The film ends in the page's own black. */
+.film::after {
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, var(--black));
+  content: "";
+}
+.logo {
+  position: absolute;
+  bottom: 0;
+  left: var(--edge);
+  width: auto;
+  height: 52%;
+  pointer-events: none;
+}
+
+/* ── Blocks ────────────────────────────────────────────────────────── */
+
+.stack {
+  display: grid;
+  gap: 1.5rem;
+  padding: 2.25rem var(--edge) var(--bottom);
+}
+.two {
+  display: grid;
+  gap: inherit;
+}
+.block {
+  position: relative;
+  display: block;
+  border-radius: var(--cut);
+  background: var(--red);
+  color: var(--black);
 }
 .shot {
   display: block;
+  width: 100%;
   height: auto; /* never cropped */
 }
-.shot:not(.slot) {
-  width: 100%;
+.block > .shot {
+  border-radius: var(--cut) var(--cut) 0 0;
 }
-.words {
+.panel {
+  display: block;
+  padding: 1.125rem;
+}
+.row {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+}
+.row > .shot {
+  border-radius: var(--cut) 0 0 var(--cut);
+}
+.row > .panel {
   display: flex;
-  flex: 1;
   flex-direction: column;
+  padding: 0.75rem 0.875rem 0;
+}
+.live > .panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.play {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+}
+.day {
+  display: grid;
+  place-items: center;
+  border-right: 2px dashed var(--black);
+  font: 2rem/1 var(--font-casualte);
+  text-transform: uppercase;
+}
+.date {
+  min-height: 5.5rem;
+}
+.date > .panel {
+  justify-content: center;
+  padding-block: 1rem;
+}
+
+/* A label stuck over the corner. */
+.tag {
+  position: absolute;
+  top: -1.375rem;
+  right: 0.75rem;
+  padding: 0.4375rem 0.75rem 0.375rem;
+  border: 2px solid var(--red);
+  border-radius: var(--cut);
+  background: var(--black);
+  color: var(--red);
+  font: 1.25rem/1 var(--font-casualte);
+  text-transform: uppercase;
+  rotate: 3deg;
 }
 
 /* ── Type ──────────────────────────────────────────────────────────── */
@@ -87,31 +141,28 @@ div.slot {
 .header,
 .title,
 .subtitle,
-.menu a,
+.pills a,
+.bars a,
 .back button {
   font-family: var(--font-casualte);
   line-height: 1;
-  outline-offset: 2px;
 }
 .header,
 .title,
 .subtitle {
+  display: block;
   text-transform: uppercase;
-}
-.header {
-  font-size: var(--header);
-  white-space: nowrap;
-}
-.title {
-  font-size: var(--header);
   text-wrap: balance;
+}
+.header,
+.title {
+  font-size: clamp(2.25rem, 11vw, 2.75rem);
 }
 .title:focus {
   outline: none;
 }
 .subtitle {
-  margin-top: 0.875rem;
-  font-size: 1.75rem;
+  font-size: 1.625rem;
 }
 .text,
 .small,
@@ -120,56 +171,53 @@ div.slot {
 }
 .text {
   max-width: 34ch;
-  margin-top: 0.75rem;
+  margin-top: 0.625rem;
   font-size: 1.125rem;
   line-height: 1.4;
 }
 .small {
+  display: block;
   margin-top: 0.375rem;
   font-size: 1rem;
-  line-height: 1.35;
+  line-height: 1.3;
 }
 
 /* ── Links ─────────────────────────────────────────────────────────── */
 
-.menus {
+.pills {
   display: flex;
-  justify-content: space-between;
-  gap: 1rem;
+  gap: 0.375rem;
 }
-.menu {
+.top .pills {
+  padding: 1.25rem var(--edge) 0;
+}
+.panel .pills {
   display: grid;
-  justify-items: start;
-  margin-top: 0.375rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-top: 1.125rem;
 }
-.menu a {
-  display: flex;
-  align-items: center;
-  min-width: 2.75rem;
+.pills a {
+  display: grid;
+  flex: 1 1 auto;
+  place-items: center;
   min-height: 2.75rem;
-  font-size: var(--link);
+  border-radius: var(--cut);
+  background: var(--red);
+  color: var(--black);
+  font-size: clamp(1.1875rem, 5.6vw, 1.375rem);
   white-space: nowrap;
 }
-.line {
-  display: flex;
-  justify-content: space-between;
-  min-height: 2.75rem;
-  font-size: 1.0625rem;
-}
-.line > * {
-  min-width: 2.75rem;
-  min-height: 2.75rem;
-  align-content: center;
+.panel .pills a {
+  background: var(--black);
+  color: var(--red);
 }
 .icons {
   display: flex;
-  margin: auto 0 0 -0.75rem; /* icons, not their tap areas, meet the edge */
+  margin: 0.25rem 0 0 -0.75rem; /* icons, not their tap areas, meet the edge */
 }
-.words > .text ~ .icons {
-  margin-top: 0.75rem;
-}
-:is(.pair, .wall) .icons {
-  margin-top: 0.25rem;
+.row .icons {
+  margin-top: auto;
 }
 .icons a {
   display: grid;
@@ -178,49 +226,71 @@ div.slot {
   height: 2.75rem;
 }
 .icons svg {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.375rem;
+  height: 1.375rem;
 }
-.room > .spread:only-child {
-  padding-bottom: var(--bottom);
+.menus {
+  gap: 2.25rem;
+  margin-top: 1.5rem;
 }
-
-/* Always within reach, also halfway down a long room. */
-.back {
-  position: sticky;
-  z-index: 2;
-  bottom: 0;
-  margin-top: 1rem;
-  padding-bottom: var(--bottom);
-  background: var(--black);
+.bars {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.875rem;
 }
-.back button {
+.bars a:not(.line a) {
+  display: flex;
+  align-items: center;
+  min-height: 3.75rem;
+  padding: 0 1.125rem;
+  border-radius: var(--cut);
+  background: var(--red);
+  color: var(--black);
+  font-size: 1.875rem;
+}
+.line {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.25rem 0 0;
+  font-size: 1.0625rem;
+}
+.line > * {
+  min-width: 2.75rem;
   min-height: 2.75rem;
-  padding-right: 2rem;
-  font-size: var(--link);
+  align-content: center;
 }
-.stage button {
+.line a {
+  font-family: inherit;
+  line-height: inherit;
+}
+.front button,
+.room button {
   cursor: pointer;
 }
 
-@media (hover: hover) {
-  .stage :is(.menu, .line) a:hover,
-  .stage button:hover {
-    text-decoration-line: underline;
-    text-decoration-thickness: 0.07em;
-    text-underline-offset: 0.2em;
-  }
+/* On red, the ring has to be black. */
+.block :focus-visible {
+  outline-color: var(--black);
+}
+.block .pills :focus-visible {
+  outline-offset: -5px;
+  outline-color: var(--red);
+}
+.film:focus-visible {
+  outline-offset: -4px;
 }
 
-/* The stores of one release, two by two, so cover and links share a screen. */
-.stores {
-  grid-template-columns: auto auto;
-  justify-content: space-between;
-  column-gap: 1rem;
+/* ── About and Discography ─────────────────────────────────────────── */
+
+.room {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: calc(1.5rem + env(safe-area-inset-top)) var(--edge) 0;
 }
-
-/* ── Pictures side by side ─────────────────────────────────────────── */
-
+.intro {
+  display: grid;
+  gap: 1.25rem;
+}
 .pair,
 .wall {
   display: grid;
@@ -228,77 +298,121 @@ div.slot {
   gap: 2.25rem clamp(1rem, 5vw, 1.5rem);
 }
 .pair {
-  margin-top: 3rem;
+  margin-top: 2.5rem;
 }
-.event + .event {
-  margin-top: 2.25rem;
+.wall {
+  margin-top: 1.25rem;
+}
+:is(.pair, .wall) .subtitle {
+  margin-top: 0.875rem;
 }
 
-/* ── Wide: the words stand beside the logo ─────────────────────────── */
+/* Always within reach, also halfway down. */
+.back {
+  position: sticky;
+  z-index: 2;
+  bottom: 0;
+  margin-top: 1rem;
+  padding: 0.5rem 0 max(0.75rem, env(safe-area-inset-bottom));
+  background: var(--black);
+}
+.back button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding-right: 2rem;
+  font-size: 1.875rem;
+}
 
-@media (min-width: 60rem), (min-width: 40rem) and (orientation: landscape) {
-  .stage {
-    --words: 23rem;
-    --header: clamp(2rem, 6svh, 3rem);
-    --link: clamp(1.625rem, 4.4svh, 2.125rem);
-    --gap: clamp(1.75rem, 5vw, 3.75rem);
-    --w: min(clamp(18rem, 50svh, 27rem), 100svh - 2rem, 100vw - 2 * var(--edge) - var(--gap) - var(--words));
-    --col: calc(var(--w) + var(--gap) + var(--words));
-    --top: calc(50svh - max(var(--w), var(--header) + 6.25rem + var(--rows) * 2.75rem) / 2);
+/* ── Wider ─────────────────────────────────────────────────────────── */
+
+@media (min-width: 40rem) {
+  .two {
+    grid-template-columns: 1fr 1fr;
   }
-  .spread {
-    flex: none;
-    flex-direction: row;
-    align-items: flex-start;
-    min-height: var(--w);
+  .latest {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
-  .words {
-    align-self: stretch;
+  .latest > .shot {
+    border-radius: var(--cut) 0 0 var(--cut);
   }
-  .room[data-room="discography"] {
-    padding-top: max(1.5rem, 8svh);
+  .latest > .panel {
+    align-self: end;
+  }
+  .room {
+    max-width: 62rem;
   }
   .wall {
     grid-template-columns: repeat(3, 1fr);
-    gap: 3.5rem 2rem;
+    gap: 3rem 2rem;
+  }
+  .intro {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
   }
   .pair {
-    gap: var(--gap);
-    margin-top: 5rem;
-  }
-  .stores {
-    grid-template-columns: auto;
-  }
-  .back {
-    margin-top: 1.5rem;
-    padding-top: 0.5rem;
+    gap: 2rem;
   }
 }
 
-/* A phone on its side. */
-@media (min-width: 40rem) and (max-height: 30rem) {
-  .stores {
-    grid-template-columns: auto auto;
+/* The film stays while the rest scrolls past it. */
+@media (min-width: 64rem) {
+  .front[data-on="true"] {
+    display: grid;
+    grid-template-columns: minmax(0, 27rem) minmax(0, 44rem);
+    justify-content: center;
+    gap: 2.5rem;
+    padding: 0 2.5rem;
   }
-}
-
-/* ── Movement ──────────────────────────────────────────────────────── */
-
-@media (prefers-reduced-motion: no-preference) {
+  .top {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100svh;
+    padding: 2.5rem 0;
+  }
+  .hero {
+    flex: 1;
+    height: auto;
+    border-radius: var(--cut);
+  }
   .logo {
-    animation: appear 2200ms cubic-bezier(0.5, 0, 0.3, 1) 200ms backwards;
+    left: 1.25rem;
+    height: 44%;
+  }
+  .top .pills {
+    padding: 1.25rem 0 0;
+  }
+  .stack {
+    padding: 2.5rem 0;
   }
   .room {
-    animation: appear 500ms ease 200ms backwards;
+    padding-top: 2.5rem;
+  }
+}
+
+@media (hover: hover) {
+  .bars a:hover,
+  .pills a:hover,
+  .live:hover .subtitle,
+  .date:is(a):hover .subtitle,
+  .front .line :hover,
+  .back button:hover {
+    text-decoration-line: underline;
+    text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.16em;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .front,
+  .room {
+    animation: appear 500ms ease backwards;
   }
 }
 @keyframes appear {
   from {
     opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .logo {
-    transition: none !important;
   }
 }

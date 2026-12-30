@@ -2,7 +2,7 @@ import type { StaticImageData } from "next/image";
 
 /** Shapes for the content in site.ts. */
 
-export type Service = "instagram" | "spotify" | "appleMusic" | "youtubeMusic" | "soundcloud" | "beatport";
+export type Service = "instagram" | "spotify" | "appleMusic" | "youtubeMusic" | "soundcloud" | "youtube" | "beatport";
 
 /** Real addresses only. Leave a service out and it is not shown. */
 export type Links = Partial<Record<Service, string>>;
@@ -15,14 +15,14 @@ export type Release = {
   artist: string;
   /** Year-month-day, e.g. "2026-11-27". */
   date: string;
-  /** Label catalogue number, shown in Music. */
+  /** Label catalogue number. */
   catalogue?: string;
   /** The tracks of an EP, or the compilation a track is on. */
   note?: string;
+  /** A word on the corner of the cover, e.g. "Out now". */
+  tag?: string;
   cover: Picture;
   links: Links;
-  /** "music" = released by DANCING IN RED. "discography" = by IN RED, on any label. */
-  showIn: ("music" | "discography")[];
 };
 
 /** A gathering or a tour date. It leaves the page by itself the day after. */
@@ -41,13 +41,10 @@ export type Event = {
 export type Artist = { name: string; photo?: Picture; links: Links };
 
 export type MenuItem =
-  | "music"
-  | "gatherings"
   | "innerCircle"
   | "contact"
   | "about"
   | "discography"
-  | "tourDates"
   | "bookings"
   | "pressKit";
 
@@ -62,7 +59,10 @@ export type SiteConfig = {
   /** Address of the live page. */
   url: string;
   menu: Record<MenuItem, boolean>;
-  featured: { label: string; url: string } | null;
+  /** The moving picture at the top. Files in /public. */
+  film: { video: string; poster: string };
+  /** The recorded set. null = off. */
+  live: { title: string; detail: string; tag?: string; cover: Picture; url: string } | null;
   innerCircle: string;
   email: string;
   bookings: { email: string; subject: string };
@@ -75,7 +75,6 @@ export type SiteConfig = {
     photo: Picture;
     biography: string[];
     links: Links;
-    live?: { label: string; url: string };
     artists: Artist[];
   };
   analytics: AnalyticsConfig;
