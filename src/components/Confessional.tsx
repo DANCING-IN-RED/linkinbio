@@ -13,7 +13,8 @@ import s from "./Confessional.module.css";
 
 /**
  * Red on black, nothing else. The mark is the lamp behind a screen.
- * Music and IN RED slide the screen aside; the picture is behind it.
+ * Two headers, the label and the duo, each with its links. Music and Profile
+ * slide the screen aside; the picture is behind it.
  */
 export function Confessional() {
   const { view, open, close } = useView();
@@ -42,15 +43,22 @@ export function Confessional() {
 
       <main className={s.side}>
         <div className={s.panel} inert={view !== null} data-on={view === null}>
-          <h1 className={s.name}>{site.name}</h1>
-          <nav className={s.menu}>
-            <a {...open("music")}>Music</a>
-            {gatherings.length ? <a {...open("gatherings")}>Gatherings</a> : null}
-            <Out id="community" label="The Inner Circle" url={site.innerCircle} />
-            <a {...open("in-red")}>IN RED</a>
-            <Out id="press-kit" label="Press Kit" url={site.pressKit} />
-            <Contact />
-          </nav>
+          <section className={s.group}>
+            <h1 className={s.name}>{site.name}</h1>
+            <nav className={s.links} aria-label={site.name}>
+              <a {...open("music")}>Music</a>
+              {gatherings.length ? <a {...open("gatherings")}>Gatherings</a> : null}
+              <Out id="community" label="The Inner Circle" url={site.innerCircle} />
+              <Contact />
+            </nav>
+          </section>
+          <section className={s.group}>
+            <h2 className={s.name}>IN RED</h2>
+            <nav className={s.links} aria-label="IN RED">
+              <a {...open("in-red")}>Profile</a>
+              <Out id="press-kit" label="Press Kit" url={site.pressKit} />
+            </nav>
+          </section>
           <ul className={s.socials} aria-label="Social">
             {site.socials.map((l) => (
               <li key={l.id}>

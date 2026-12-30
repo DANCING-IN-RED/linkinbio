@@ -22,7 +22,8 @@ Requires Node 20+.
 
 ## Updating content
 
-The logo behind a screen, a short menu, and the picture behind it. Two colours only.
+The logo behind a screen, two headers with their links, and the picture behind it. Two colours only.
+**DANCING IN RED** holds Music, Gatherings, The Inner Circle and Contact. **IN RED** holds Profile and Press Kit.
 Open `src/content/site.ts`:
 
 - `releases`: Music. Newest first; the newest cover sits behind the screen. Put covers in `src/images/`.

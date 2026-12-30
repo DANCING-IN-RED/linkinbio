@@ -1,6 +1,6 @@
 /* --w is the width of the opening. Two colours only: --black and --red. */
 .stage {
-  --w: max(9rem, min(68vw, 34svh, 100svh - 26.5rem));
+  --w: max(8rem, min(68vw, 32svh, 100svh - 29rem));
   --edge: 1.75rem;
   --top: calc(max(1.5rem, 6svh) + env(safe-area-inset-top));
   position: relative;
@@ -70,34 +70,32 @@
 
 .name {
   font-family: var(--font-casualte);
-  font-size: 1.75rem;
+  font-size: clamp(2.25rem, 5.6svh, 3rem);
   line-height: 1;
   text-transform: uppercase;
   outline: none;
 }
-.menu,
+.group + .group {
+  margin-top: clamp(0.5rem, 2.4svh, 1.5rem);
+}
 .links {
   display: grid;
   justify-items: start;
-  margin-top: clamp(0.25rem, 1.6svh, 1rem);
+  margin-top: clamp(0rem, 0.6svh, 0.5rem);
 }
-.menu a,
 .links a {
   display: flex;
   align-items: center;
-  min-height: clamp(2.75rem, 5.7svh, 3.125rem);
+  min-width: 2.75rem;
+  min-height: 2.75rem;
   font-family: var(--font-casualte);
-  font-size: clamp(2.125rem, 5svh, 2.625rem);
+  font-size: clamp(1.625rem, 4svh, 2.125rem);
   line-height: 1;
   text-underline-offset: 0.16em;
   text-decoration-thickness: 0.07em;
 }
-.menu .address {
+.links .address {
   font-size: 1.5rem;
-}
-.links a {
-  min-height: 2.75rem;
-  font-size: clamp(1.875rem, 4.3svh, 2.25rem);
 }
 .detail {
   margin-top: 0.5rem;
@@ -133,7 +131,6 @@
 }
 
 @media (hover: hover) {
-  .menu a:hover,
   .links a:hover,
   .back:hover {
     text-decoration-line: underline;
@@ -158,12 +155,16 @@
     min-height: var(--w);
     padding: 0;
   }
-  .menu {
-    margin-block: auto;
-  }
   .socials,
   .back {
     margin-bottom: -0.8rem;
+  }
+}
+
+/* A phone on its side: use the full height. */
+@media (min-width: 48rem) and (max-height: 30rem) {
+  .stage {
+    --w: calc(100svh - 2rem);
   }
 }
 
