@@ -4,9 +4,7 @@ import Image from "next/image";
 import { useState, type ReactNode } from "react";
 import { site } from "@/content/site";
 import type { Destination } from "@/content/types";
-import dark from "@/images/screen-dark.webp";
-import lit from "@/images/screen-lit.webp";
-import wall from "@/images/wall.webp";
+import screen from "@/images/screen.webp";
 import { trackAttrs } from "@/lib/analytics";
 import { linkTargetProps } from "@/lib/format";
 import { useView, type View } from "@/lib/useView";
@@ -14,7 +12,7 @@ import { Icon } from "./Icon";
 import s from "./Confessional.module.css";
 
 /**
- * One small window in a dark wall. The mark is the lamp behind the screen.
+ * Red on black, nothing else. The mark is the lamp behind a screen.
  * Music and IN RED slide the screen aside; the picture is behind it.
  */
 export function Confessional() {
@@ -27,25 +25,19 @@ export function Confessional() {
 
   return (
     <div className={s.stage} data-view={view ?? "home"}>
-      <div className={s.wall}>
-        <Image src={wall} alt="" preload className={s.plaster} />
-        <div className={s.opening}>
-          {pictures.map((p) => (
-            <Image
-              key={p.id}
-              src={p.image}
-              alt={p.alt}
-              aria-hidden={view !== p.id}
-              loading="eager"
-              className={s.picture}
-              data-on={view === p.id}
-            />
-          ))}
-          <div className={s.screen}>
-            <Image src={dark} alt="" preload />
-            <Image src={lit} alt="" preload className={s.lamp} />
-          </div>
-        </div>
+      <div className={s.opening}>
+        {pictures.map((p) => (
+          <Image
+            key={p.id}
+            src={p.image}
+            alt={p.alt}
+            aria-hidden={view !== p.id}
+            loading="eager"
+            className={s.picture}
+            data-on={view === p.id}
+          />
+        ))}
+        <Image src={screen} alt="" preload className={s.screen} />
       </div>
 
       <main className={s.side}>

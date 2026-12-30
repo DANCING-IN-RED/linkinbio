@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,18545,a=>{a.q("/linkinbio/_next/static/media/in-red.3sl48vpax0gr8.webp")},58153,a=>{a.q("/linkinbio/_next/static/media/screen.3pdr7kzme1dk0.webp")},2283,a=>{a.q("/linkinbio/_next/static/media/the-first-confession.03y207rplevb-.webp")}]);

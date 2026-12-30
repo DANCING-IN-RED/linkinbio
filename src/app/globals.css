@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --ground: #0c0101; /* the wall where no light reaches it */
-  --ivory: #eadfd2;
+  --black: #000;
+  --red: #9b0b00; /* the logo file's own red */
 }
 
 html {
-  background: var(--ground);
-  color: var(--ivory);
+  background: var(--black);
+  color: var(--red);
   -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
@@ -18,11 +18,11 @@ body {
 }
 
 ::selection {
-  background: var(--ivory);
-  color: var(--ground);
+  background: var(--red);
+  color: var(--black);
 }
 
 :focus-visible {
-  outline: 1.5px solid var(--ivory);
+  outline: 2px solid var(--red);
   outline-offset: 2px;
 }

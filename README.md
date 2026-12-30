@@ -22,7 +22,7 @@ Requires Node 20+.
 
 ## Updating content
 
-One window in a dark wall, a short menu, and the picture behind the screen.
+The logo behind a screen, a short menu, and the picture behind it. Two colours only.
 Open `src/content/site.ts`:
 
 - `releases`: Music. Newest first; the newest cover sits behind the screen. Put covers in `src/images/`.
@@ -120,10 +120,10 @@ src/
   components/Confessional.tsx    the page
   components/Confessional.module.css
   lib/useView.ts                 opening and closing Music, IN RED, Gatherings
-  images/                        wall, screen, cover, photo
+  images/                        screen, cover, photo
   fonts/                         ATP Casualte Heavy
-scripts/window/                  renders the wall and screen (Blender)
+scripts/screen.py                draws the screen from the supplied logo
 ```
 
-- **Type:** ATP Casualte Heavy (Typeparties) for names, a Latin subset of the supplied OTF. Instrument Sans (OFL) for everything else.
-- **Wall and screen:** 3D renders made for this page; the R is the supplied logo, used as the lamp's shape.
+- **Colour:** black `#000` and the logo file's own red `#9B0B00`. Nothing else, except inside the cover and the photo. This red is dark on black, so keep text large and heavy, never faded.
+- **Type:** ATP Casualte Heavy (Typeparties) for names, menu and links, a Latin subset of the supplied OTF. Instrument Sans (OFL) for the small lines.
