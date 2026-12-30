@@ -15,7 +15,7 @@ export const site: SiteConfig = {
   description: "DANCING IN RED — independent record label, music and gatherings. Home of IN RED.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://dancinginred.com/linkinbio",
 
-  // The bars at the bottom. false takes one off.
+  // The menu at the bottom. false takes a line off.
   menu: {
     innerCircle: true,
     contact: true,
@@ -26,13 +26,19 @@ export const site: SiteConfig = {
     pressKit: true,
   },
 
-  // Plays silently at the top, in a loop.
+  // Plays silently behind the screen at the top, in a loop.
   film: { video: "kiku-room.mp4", poster: "kiku-room.webp" },
+
+  // Both lines are our own: the YouTube description and the launch carousel.
+  confession: {
+    question: "How do you confess?",
+    line: "Expressing through music what we don’t always say out loud.",
+    subject: "My confession",
+  },
 
   live: {
     title: "Live at Kiku Room",
-    detail: "The First Confession release party, San Diego",
-    tag: "Full set",
+    detail: "The full set from The First Confession release party, San Diego",
     cover: { image: kiku, alt: "IN RED behind the decks at Kiku Room, seen over the crowd" },
     url: "https://www.youtube.com/watch?v=yTGn6Jx0Rlk",
   },
@@ -60,7 +66,6 @@ export const site: SiteConfig = {
       artist: "Tim Parelias, Leo Bakiri, IN RED",
       date: "2026-11-27",
       catalogue: "DIR001",
-      tag: "Out now",
       cover: {
         image: confession,
         alt: "The First Confession cover by Ayfer Kalsın: hand-drawn eyes on fine threads rise from red lips toward a red heart",

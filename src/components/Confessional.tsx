@@ -13,19 +13,21 @@ import { Film } from "./Film";
 import { hasIcon, Icon } from "./Icon";
 import s from "./Confessional.module.css";
 
-const { menu, about, live, releases } = site;
+const { menu, about, live, releases, confession } = site;
 const [latest, ...earlier] = releases;
 const events = [...site.gatherings, ...site.tourDates];
 const mailto = {
   contact: `mailto:${site.email}`,
+  confession: `mailto:${site.email}?subject=${encodeURIComponent(confession?.subject ?? "")}`,
   bookings: `mailto:${site.bookings.email}?subject=${encodeURIComponent(site.bookings.subject)}`,
 };
 const rooms = (["about", "discography"] as View[]).filter((v) => menu[v]);
 
 /**
  * Black and red only.
- * The front page is one scroll: film and logo, profiles, music, the live set,
- * dates, then a bar for everything else. About and Discography are rooms that
+ * You arrive in front of a perforated screen with the room glowing behind it.
+ * It slides open once. Below: profiles, music, the question, the live set,
+ * dates, and the menu, lit through the same screen. About and Discography are rooms that
  * take its place.
  */
 export function Confessional() {
@@ -37,7 +39,7 @@ export function Confessional() {
       <div className={s.front} data-on={view === null}>
         <header className={s.top}>
           <div className={s.hero}>
-            <Film className={s.film} paused={view !== null} />
+            <Film hidden={view !== null} />
             <Image src={logo} alt="" preload className={s.logo} />
           </div>
           <Pills id="social" name={site.name} links={site.socials} />
@@ -58,10 +60,19 @@ export function Confessional() {
             ))}
           </div>
 
+          {confession ? (
+            <section className={s.confession}>
+              <a href={mailto.confession}>
+                <h2>{confession.question}</h2>
+                <p className={s.text}>{confession.line}</p>
+              </a>
+              <Address href={mailto.confession} email={site.email} />
+            </section>
+          ) : null}
+
           {live ? (
             <Out id="live" url={live.url} className={`${s.block} ${s.live}`}>
               <Shot {...live.cover} />
-              {live.tag ? <span className={s.tag}>{live.tag}</span> : null}
               <span className={s.panel}>
                 <span>
                   <span className={s.subtitle}>{live.title}</span>
@@ -85,14 +96,14 @@ export function Confessional() {
           <div className={`${s.two} ${s.menus}`}>
             <section>
               <h1 className={s.header}>{site.name}</h1>
-              <nav className={s.bars} aria-label={site.name}>
+              <nav className={s.menu} aria-label={site.name}>
                 {menu.innerCircle ? <Out id="community" url={site.innerCircle}>The Inner Circle</Out> : null}
                 {menu.contact ? <Mail href={mailto.contact} email={site.email}>Contact</Mail> : null}
               </nav>
             </section>
             <section>
               <h2 className={s.header}>IN RED</h2>
-              <nav className={s.bars} aria-label="IN RED">
+              <nav className={s.menu} aria-label="IN RED">
                 {menu.about ? <a {...open("about")}>About</a> : null}
                 {menu.discography ? <a {...open("discography")}>Discography</a> : null}
                 {menu.bookings ? <Mail href={mailto.bookings} email={site.bookings.email}>Bookings</Mail> : null}
@@ -148,11 +159,10 @@ export function Confessional() {
 }
 
 /** The newest release, large, with every store on it. */
-function Latest({ title, artist, date, catalogue, tag, cover, links }: Release) {
+function Latest({ title, artist, date, catalogue, cover, links }: Release) {
   return (
     <article id="music" className={`${s.block} ${s.latest}`}>
       <Shot {...cover} eager />
-      {tag ? <span className={s.tag}>{tag}</span> : null}
       <div className={s.panel}>
         <h2 className={s.title}>{title}</h2>
         <p className={s.text}>
@@ -171,10 +181,10 @@ function DateBlock({ name, date, venue, city, link }: Event) {
   const inside = (
     <>
       <time dateTime={date} className={s.day}>{shortDate(date)}</time>
-      {link ? <span className={s.tag}>{link.label}</span> : null}
       <span className={s.panel}>
         <span className={s.subtitle}>{name ?? venue}</span>
         <span className={s.small}>{name ? `${venue}, ${city}` : city}</span>
+        {link ? <span className={s.go}>{link.label}</span> : null}
       </span>
     </>
   );
@@ -245,7 +255,7 @@ function Out({ id, url, label, className, children }: { id: string; url: string;
 }
 
 /**
- * A bar that opens the mail app, and then shows the address under it, for
+ * A line that opens the mail app, and then shows the address under it, for
  * where no mail app answers (in-app browsers, some desktops).
  */
 function Mail({ href, email, children }: { href: string; email: string; children: ReactNode }) {

@@ -1,11 +1,10 @@
 /*
- * Two colours only: --black and --red. The page is black; whatever can be
- * pressed is a block of red with black on it, cut like the logo.
+ * Two colours only: --black and --red. The page stays dark. Light comes from
+ * the pictures, through the holes of the screen, and from one red field.
  */
 .front,
 .room {
-  --edge: clamp(1rem, 5vw, 1.5rem);
-  --cut: 0.375rem;
+  --edge: clamp(1.125rem, 6vw, 1.75rem);
   --bottom: calc(max(1.25rem, 3svh) + env(safe-area-inset-bottom));
   display: none;
   min-height: 100svh;
@@ -15,34 +14,11 @@
   display: block;
 }
 
-/* ── Film and logo ─────────────────────────────────────────────────── */
+/* ── Screen and logo ───────────────────────────────────────────────── */
 
 .hero {
   position: relative;
-  height: min(66svh, 125vw);
-  overflow: hidden;
-}
-.film,
-.film video {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.film video {
-  object-fit: cover;
-  object-position: 50% 0;
-}
-@media (min-aspect-ratio: 1) and (max-width: 63.99rem) {
-  .film video {
-    object-position: 50% 44%; /* a phone on its side: the booth, not the ceiling */
-  }
-}
-/* The film ends in the page's own black. */
-.film::after {
-  position: absolute;
-  inset: 45% 0 0;
-  background: linear-gradient(transparent, var(--black));
-  content: "";
+  height: min(74svh, 140vw);
 }
 .logo {
   position: absolute;
@@ -53,87 +29,84 @@
   pointer-events: none;
 }
 
-/* ── Blocks ────────────────────────────────────────────────────────── */
+/* ── The page below ────────────────────────────────────────────────── */
 
 .stack {
   display: grid;
-  gap: 1.5rem;
-  padding: 2.25rem var(--edge) var(--bottom);
+  gap: 3rem;
+  padding: 2rem var(--edge) var(--bottom);
 }
 .two {
   display: grid;
-  gap: inherit;
+  gap: 1.5rem;
 }
 .block {
-  position: relative;
   display: block;
-  border-radius: var(--cut);
-  background: var(--red);
-  color: var(--black);
 }
 .shot {
   display: block;
   width: 100%;
   height: auto; /* never cropped */
 }
-.block > .shot {
-  border-radius: var(--cut) var(--cut) 0 0;
-}
 .panel {
   display: block;
-  padding: 1.125rem;
+  padding-top: 1.125rem;
 }
 .row {
   display: grid;
   grid-template-columns: 8.5rem 1fr;
-}
-.row > .shot {
-  border-radius: var(--cut) 0 0 var(--cut);
+  gap: 1rem;
 }
 .row > .panel {
   display: flex;
   flex-direction: column;
-  padding: 0.75rem 0.875rem 0;
+  padding: 0;
 }
 .live > .panel {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 .play {
   flex: none;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  fill: currentColor;
 }
 .day {
-  display: grid;
-  place-items: center;
-  border-right: 2px dashed var(--black);
-  font: 2rem/1 var(--font-casualte);
+  font: 2.5rem/1 var(--font-casualte);
   text-transform: uppercase;
 }
-.date {
-  min-height: 5.5rem;
-}
-.date > .panel {
-  justify-content: center;
-  padding-block: 1rem;
+.go {
+  margin-top: 0.5rem;
+  font: 1.625rem/1 var(--font-casualte);
 }
 
-/* A label stuck over the corner. */
-.tag {
-  position: absolute;
-  top: -1.375rem;
-  right: 0.75rem;
-  padding: 0.4375rem 0.75rem 0.375rem;
-  border: 2px solid var(--red);
-  border-radius: var(--cut);
-  background: var(--black);
-  color: var(--red);
-  font: 1.25rem/1 var(--font-casualte);
+/* ── The question: the one red field ───────────────────────────────── */
+
+.confession {
+  margin: 0 calc(-1 * var(--edge));
+  padding: 2.25rem var(--edge) 0.75rem;
+  background: var(--red);
+  color: var(--black);
+}
+.confession > a {
+  display: block;
+}
+.confession h2 {
+  max-width: 7em;
+  font: clamp(4rem, 21.5vw, 6.5rem) / 0.86 var(--font-casualte);
   text-transform: uppercase;
-  rotate: 3deg;
+}
+.confession .text {
+  margin-top: 1.25rem;
+}
+.confession .line {
+  margin-top: 1rem;
+}
+.confession :focus-visible {
+  outline-color: var(--black);
 }
 
 /* ── Type ──────────────────────────────────────────────────────────── */
@@ -142,7 +115,7 @@
 .title,
 .subtitle,
 .pills a,
-.bars a,
+.menu a,
 .back button {
   font-family: var(--font-casualte);
   line-height: 1;
@@ -162,7 +135,7 @@
   outline: none;
 }
 .subtitle {
-  font-size: 1.625rem;
+  font-size: 1.75rem;
 }
 .text,
 .small,
@@ -186,31 +159,27 @@
 
 .pills {
   display: flex;
-  gap: 0.375rem;
+  justify-content: space-between;
+  gap: 0.25rem;
 }
 .top .pills {
-  padding: 1.25rem var(--edge) 0;
+  padding: 1rem var(--edge) 0;
 }
 .panel .pills {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
-  margin-top: 1.125rem;
+  grid-template-columns: auto auto;
+  margin-top: 0.5rem;
 }
 .pills a {
-  display: grid;
-  flex: 1 1 auto;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  min-width: 2.75rem;
   min-height: 2.75rem;
-  border-radius: var(--cut);
-  background: var(--red);
-  color: var(--black);
-  font-size: clamp(1.1875rem, 5.6vw, 1.375rem);
+  font-size: clamp(1.25rem, 6.1vw, 1.625rem);
   white-space: nowrap;
 }
 .panel .pills a {
-  background: var(--black);
-  color: var(--red);
+  font-size: 1.875rem;
 }
 .icons {
   display: flex;
@@ -229,30 +198,30 @@
   width: 1.375rem;
   height: 1.375rem;
 }
+
+/* The menu, lit through the screen from the right. */
 .menus {
-  gap: 2.25rem;
-  margin-top: 1.5rem;
+  gap: 3rem;
 }
-.bars {
-  display: grid;
-  gap: 0.75rem;
-  margin-top: 0.875rem;
+.menu {
+  margin: 0.75rem calc(-1 * var(--edge)) 0 0;
+  background: url("../images/light.svg") 100% 0 / 14rem 1rem repeat-y;
 }
-.bars a:not(.line a) {
+.menu a:not(.line a) {
   display: flex;
   align-items: center;
-  min-height: 3.75rem;
-  padding: 0 1.125rem;
-  border-radius: var(--cut);
-  background: var(--red);
-  color: var(--black);
-  font-size: 1.875rem;
+  height: 4rem; /* four rows of holes */
+  font-size: 2.25rem;
 }
 .line {
   display: flex;
   justify-content: space-between;
-  padding: 0.25rem 0 0;
   font-size: 1.0625rem;
+}
+.menu .line {
+  height: 3rem;
+  padding-right: var(--edge);
+  background: var(--black);
 }
 .line > * {
   min-width: 2.75rem;
@@ -266,18 +235,6 @@
 .front button,
 .room button {
   cursor: pointer;
-}
-
-/* On red, the ring has to be black. */
-.block :focus-visible {
-  outline-color: var(--black);
-}
-.block .pills :focus-visible {
-  outline-offset: -5px;
-  outline-color: var(--red);
-}
-.film:focus-visible {
-  outline-offset: -4px;
 }
 
 /* ── About and Discography ─────────────────────────────────────────── */
@@ -328,16 +285,25 @@
 @media (min-width: 40rem) {
   .two {
     grid-template-columns: 1fr 1fr;
+    gap: 2rem;
   }
   .latest {
     display: grid;
     grid-template-columns: 1fr 1fr;
-  }
-  .latest > .shot {
-    border-radius: var(--cut) 0 0 var(--cut);
+    gap: 2rem;
   }
   .latest > .panel {
     align-self: end;
+    padding: 0;
+  }
+  .panel .pills {
+    margin-bottom: -0.5rem;
+  }
+  .menu {
+    margin-right: 0;
+  }
+  .menu .line {
+    padding-right: 0;
   }
   .room {
     max-width: 62rem;
@@ -355,13 +321,13 @@
   }
 }
 
-/* The film stays while the rest scrolls past it. */
+/* The screen stays while the rest scrolls past it. */
 @media (min-width: 64rem) {
   .front[data-on="true"] {
     display: grid;
-    grid-template-columns: minmax(0, 27rem) minmax(0, 44rem);
+    grid-template-columns: minmax(0, 30rem) minmax(0, 42rem);
     justify-content: center;
-    gap: 2.5rem;
+    gap: 4rem;
     padding: 0 2.5rem;
   }
   .top {
@@ -370,22 +336,26 @@
     display: flex;
     flex-direction: column;
     height: 100svh;
-    padding: 2.5rem 0;
+    padding: 0 0 1.5rem;
   }
   .hero {
     flex: 1;
     height: auto;
-    border-radius: var(--cut);
+    min-height: 0;
   }
   .logo {
-    left: 1.25rem;
-    height: 44%;
+    left: 0;
+    height: 46%;
   }
   .top .pills {
-    padding: 1.25rem 0 0;
+    padding: 1rem 0 0;
   }
   .stack {
     padding: 2.5rem 0;
+  }
+  .confession {
+    margin: 0;
+    padding: 2rem 2rem 0.75rem;
   }
   .room {
     padding-top: 2.5rem;
@@ -393,20 +363,27 @@
 }
 
 @media (hover: hover) {
-  .bars a:hover,
   .pills a:hover,
   .live:hover .subtitle,
-  .date:is(a):hover .subtitle,
+  .date:is(a):hover .go,
   .front .line :hover,
   .back button:hover {
     text-decoration-line: underline;
     text-decoration-thickness: 0.07em;
     text-underline-offset: 0.16em;
   }
+  /* The light comes up behind the line you are on. */
+  .menu a:not(.line a):hover {
+    background: var(--red);
+    color: var(--black);
+    padding-left: 0.75rem;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .front,
+  .menu a:not(.line a) {
+    transition: padding 250ms ease;
+  }
   .room {
     animation: appear 500ms ease backwards;
   }

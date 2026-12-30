@@ -19,8 +19,6 @@ export type Release = {
   catalogue?: string;
   /** The tracks of an EP, or the compilation a track is on. */
   note?: string;
-  /** A word on the corner of the cover, e.g. "Out now". */
-  tag?: string;
   cover: Picture;
   links: Links;
 };
@@ -61,8 +59,10 @@ export type SiteConfig = {
   menu: Record<MenuItem, boolean>;
   /** The moving picture at the top. Files in /public. */
   film: { video: string; poster: string };
+  /** The red field. Pressing it writes to `email`. null = off. */
+  confession: { question: string; line: string; subject: string } | null;
   /** The recorded set. null = off. */
-  live: { title: string; detail: string; tag?: string; cover: Picture; url: string } | null;
+  live: { title: string; detail: string; cover: Picture; url: string } | null;
   innerCircle: string;
   email: string;
   bookings: { email: string; subject: string };
