@@ -22,108 +22,20 @@ Requires Node 20+.
 
 ## Updating content
 
-Open `src/content/site.ts`. Each block has comments. If a value is unknown,
-set its `url` to `null`. Anything with a `null` url is hidden, so the page
-never shows an empty or made-up link.
+The page has the same content and order as the old Komi page: photo, R logo,
+icons, items. Open `src/content/site.ts`:
 
-### A new release
+- `photo`, `logo`: the two images at the top.
+- `icons`: the row of icon links (Instagram, Spotify, SoundCloud, Beatport, email).
+- `groups`: the headings and the rows under them. A row has a `title`, an
+  optional `detail`, a square `thumb` (about 224px, in `public/images/`) and
+  either a `url`, or `options` (a list that opens under the row, used for the
+  streaming services).
+- `title`, `description`, `shareImage`: browser tab and social preview.
 
-Replace the `release` object:
+Only add real links. After a change, run `npm run build:pages`, commit and push.
 
-| Field | What it does |
-|---|---|
-| `title`, `artist`, `label` | Text shown in section 001 |
-| `releaseDate` | `"YYYY-MM-DD"`. Shown as `27.11.2026` |
-| `status` | `"out-now"` shows **LISTEN NOW**, `"upcoming"` shows **PRE-SAVE** |
-| `details` | Short facts under the artwork, e.g. `["Single", "7:31"]` |
-| `artwork` | `src`, `width`, `height`, `alt` (describe the image itself) |
-| `artworkCredit` | e.g. `"Artwork by Ayfer Kalsın"`, or `null` |
-| `primary` | The destination for **Listen now**. Use a smart link here if you have one |
-| `platforms` | Listed after "Also on". Entries with `url: null` are hidden |
-
-The browser tab title and social preview are built from the release automatically.
-
-### Events (Gatherings)
-
-Add one object per event to `events`. Events are sorted by date.
-
-```ts
-events: [
-  {
-    id: "2027-02-istanbul",           // any unique id
-    name: "Dancing In Red 002",
-    date: "2027-02-14",               // YYYY-MM-DD
-    time: "22:00 — late",             // optional
-    city: "Istanbul",
-    venue: "Venue name",              // optional
-    cta: { label: "Tickets", url: "https://…" }, // or "RSVP", "Waitlist"…
-    note: "Last tickets",             // optional, keep it factual
-    // image: { src: "/events/002.jpg", width: 1800, height: 1200, alt: "…" },
-  },
-],
-```
-
-Remove an event once it has passed. Past events are not hidden automatically.
-With no events, the Gatherings section is not shown at all.
-
-### Inner Circle
-
-`community` holds the join link. Right now it points to the WhatsApp community from Komi.
-To switch to Laylo or a mailing list, change `provider`, `url` and `note`.
-The page links out to the signup. It has no in-page email form, so it never
-looks like it stores emails when it doesn't. If you later get a real signup
-endpoint (Laylo, Mailchimp, etc.), build the form in
-`src/components/CommunitySection.tsx` against that endpoint.
-
-### Links
-
-- `artist`: IN RED's own profiles (Spotify, SoundCloud, Beatport), shown together as the first row.
-- `links`: the list of destinations. Their order in the file is their order on the page. Set `visible: false` to hide one without deleting it.
-- `profiles`: your profile URLs for search engines (structured data). Not shown on the page.
-
-### Copy
-
-The Inner Circle title, line and button text,
-the tagline and the copyright are in `site.ts` under `sections`, `tagline` and `footer`.
-
-### Colours
-
-There are only two, in `theme`, both sampled from your own assets:
-`background` (`#800B0D`) is the ground of The First Confession artwork, and
-`ink` (`#E1D8D8`) is the colour of the hand-drawn R mark. Secondary text and
-hairlines are mixed from those two. When the next release has a different
-cover, you can change `background` to that cover's ground colour, and
-regenerate the paper grain to match it: edit `BASE` and `SPREAD` in
-`scripts/make-grain.mjs`, then run `node scripts/make-grain.mjs`.
-
----
-
-## Logo and artwork
-
-**The R logo.** The original files are in `brand/` (not published):
-
-| File | Use |
-|---|---|
-| `logo-r-black.webp` | master shape (transparent) |
-| `logo-r-red.webp` | official red `#9B0B00` (transparent); used for the favicon |
-| `logo-r-pale-on-white.jpg` | official pale `#E1D9D7` on white |
-| `logo-r-pale.png` | pale on transparent: the master shape filled with `#E1D9D7`, for dark or red grounds |
-
-The page uses `public/brand/mark.png` (the pale version at 1000px), the favicon
-is `src/app/icon.png` (the red version), and the iPhone home-screen icon is
-`src/app/apple-icon.png` (the pale version on the cover red). If you get an SVG
-of the logo, replace `mark.png` and update `mark` in `site.ts`.
-
-**The name.** "DANCING IN RED" is set in type next to the logo. If there is a
-separate wordmark file, add it to `public/brand/` and set `logo` in `site.ts`;
-it then replaces the typeset name.
-
-**The cover.** It currently loads from Apple Music's CDN in the size each screen
-needs. To use the original file, put it at `public/releases/the-first-confession.jpg`
-(about 1600px), set `release.artwork.src = "/releases/the-first-confession.jpg"`
-and set the width and height to match.
-
-Images are never cropped: the cover is shown at its own aspect ratio.
+The original R logo files are in `brand/` (not published).
 
 ---
 
@@ -209,34 +121,16 @@ Each carries `id` (from `site.ts`) and `url`. See `src/lib/analytics.ts`.
 
 ```
 src/
-  app/
-    layout.tsx        font, metadata, theme colours, analytics
-    page.tsx          layout (mobile column / desktop two columns) + JSON-LD
-    globals.css       design tokens, type scale, interaction + motion
-    icon.png          favicon (red R logo)
-    apple-icon.png    iPhone home-screen icon
-  content/
-    site.ts           ← all content
-    types.ts          content model
-  components/
-    BrandHeader.tsx   name, tagline, mark
-    FeaturedRelease.tsx  ReleaseArtwork + FeaturedRelease (title, listen)
-    EventsSection.tsx
-    CommunitySection.tsx
-    EditorialLinkList.tsx
-    Footer.tsx
-    Arrow.tsx, OutboundTracker.tsx, AnalyticsScript.tsx
-  lib/
-    analytics.ts, format.ts
+  content/site.ts     all content
+  content/types.ts    its shape
+  app/page.tsx        the page
+  app/layout.tsx      fonts, metadata
+  app/globals.css     colours, type sizes, paper grain
+  components/         icons, optional analytics
+  fonts/              ATP Casualte Heavy
+public/images/        photo and thumbnails
 ```
 
-## Design system (summary)
-
-- **Colour:** two colours only, both from your own assets: the cover's crimson ground for the page and the R mark's pale rose for text. The cover sits on its own colour, so it has no visible frame.
-- **Ground:** the page is the cover's paper: a fine grain matched to the grain measured on the artwork, plus two very soft patches like the painting's uneven wash (`src/assets/grain.png`, made by `scripts/make-grain.mjs`). The cover sits on top, untouched, so its edges dissolve into the page.
-- **Type:** two faces. **ATP Casualte Heavy** (Typeparties) is the brand's header and title font: the name in the header, the release title (in capitals) and the section headings. It's self-hosted from `src/fonts/atp-casualte-heavy.woff2`, a Latin subset made from the supplied OTF with `pyftsubset` (fonttools). Everything else is **Instrument Sans** (variable, self-hosted via `next/font`, OFL), in sentence case. No micro-labels or section numbers.
-- **Scale:** 13px captions · 15px body · 18px links · 22px headings · fluid condensed release title.
-- **Layout:** on mobile, a single column on one left margin. The cover is sized so the title and "Listen now" fit on the first screen, even in Instagram's in-app browser. On desktop, the artwork holds the left of the screen while the right column scrolls beside it.
-- **Actions:** one filled button (Listen now), one outlined button (Join the Inner Circle) and a plain list of links. Each service appears once.
-- **Hand-drawn details:** dividers are slightly uneven drawn lines (three variants) and arrows are bowed strokes with round ends, echoing the ink on the cover. No cards, shadows or rounded corners.
-- **Signature detail:** on load, the cover's drawing fades up out of the red ground. Name, logo and text are there from the first frame. It uses opacity only, the artwork is never altered, and it is off under `prefers-reduced-motion`.
+- **Colour:** the cover's red `#800B0D` and the logo's pale `#E1D9D7`.
+- **Type:** ATP Casualte Heavy (Typeparties) for headings, a Latin subset of the supplied OTF. Instrument Sans (OFL) for everything else.
+- **Grain:** `src/assets/grain.png`, made by `scripts/make-grain.mjs`.

@@ -11,7 +11,6 @@ import "./globals.css";
 const sans = Instrument_Sans({
   variable: "--font-instrument-sans",
   subsets: ["latin", "latin-ext"],
-  axes: ["wdth"],
   display: "swap",
 });
 
@@ -24,8 +23,7 @@ const display = localFont({
   display: "swap",
 });
 
-const { release } = site;
-const title = `${site.name} — ${release.title} out now`;
+const { title, shareImage } = site;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -39,20 +37,13 @@ export const metadata: Metadata = {
     siteName: site.name,
     title,
     description: site.description,
-    images: [
-      {
-        url: release.artwork.src,
-        width: release.artwork.width,
-        height: release.artwork.height,
-        alt: `${release.title} — ${release.artist}`,
-      },
-    ],
+    images: [{ url: shareImage.src, width: shareImage.width, height: shareImage.height, alt: shareImage.alt }],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description: site.description,
-    images: [release.artwork.src],
+    images: [shareImage.src],
   },
   robots: { index: true, follow: true },
 };

@@ -1,189 +1,87 @@
 import type { SiteConfig } from "./types";
 
 /**
- * ─────────────────────────────────────────────────────────────────────────
- *  DANCING IN RED — link page content
- *  Edit this file to change anything shown on the page. See README.md.
- *
- *  Sources (checked 8 Dec 2026):
- *   - dancinginred.komi.io and its /music/the-first-confession page
- *   - Apple Music release page (date, credits, artwork)
- *   - instagram.com/dancinginredofficial
- *
- *  Rule: never put a guessed URL here. Unknown → url: null (hidden).
- *  Items marked TODO need a decision or an asset from the team.
- * ─────────────────────────────────────────────────────────────────────────
+ * Everything on the page, top to bottom: photo, logo, icons, items.
+ * Same content and order as dancinginred.komi.io (checked 29 Dec 2026).
+ * Never add a guessed link here.
  */
-
 export const site: SiteConfig = {
   name: "DANCING IN RED",
-  // Where this page will live. Used for canonical + social previews.
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://dancinginred.com/linkinbio",
+  title: "DANCING IN RED — The First Confession out now",
   description:
     "DANCING IN RED — independent record label, music and gatherings. Home of IN RED.",
-  tagline: "Independent record label / Music / Gatherings",
-
-  // TODO(asset): official DANCING IN RED logo. Put it in /public/brand/ and
-  // set it here; it replaces the typeset name in the header.
-  // logo: { src: "/brand/dancing-in-red-logo.svg", width: 1200, height: 300, alt: "DANCING IN RED" },
-  logo: null,
-
-  // The DANCING IN RED "R" logo, pale version for the red page.
-  // Made from brand/logo-r-black.webp (exact shape) filled with the official
-  // pale colour #E1D9D7. Originals live in /brand.
-  mark: {
-    src: "/brand/mark.png",
-    width: 566,
-    height: 1000,
-    alt: "",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://dancinginred.com/linkinbio",
+  shareImage: {
+    src: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/54/43/97/54439725-9452-3bb6-fdd2-040b451a7570/cover.jpg/1400x1400bb.jpg",
+    width: 1400,
+    height: 1400,
+    alt: "The First Confession — IN RED",
   },
-
-  // Both colours come from the brand's own assets:
-  //   background = ground of The First Confession artwork (sampled), so the
-  //                cover sits on the page without a visible edge
-  //   ink        = the official pale colour of the R logo
-  // (The red R logo uses #9B0B00 — the official red, used for the favicon.)
   theme: {
-    background: "#800B0D",
-    ink: "#E1D9D7",
+    background: "#800B0D", // ground of The First Confession cover
+    ink: "#E1D9D7", // pale colour of the R logo
   },
 
-  sections: {
-    gatherings: { title: "Gatherings" },
-    community: {
-      title: "The Inner Circle",
-      line: "Some things are better shared within.",
-      cta: "Join",
-    },
+  photo: {
+    src: "/images/in-red.webp",
+    width: 1080,
+    height: 1350,
+    alt: "IN RED: two men standing against a red wall, one blurred in motion",
   },
+  logo: { src: "/brand/mark.png", width: 566, height: 1000, alt: "DANCING IN RED" },
 
-  // ── Current release ───────────────────────────────────────────────────
-  release: {
-    title: "The First Confession",
-    artist: "IN RED",
-    releaseDate: "2026-11-27",
-    status: "out-now",
-    label: "DANCING IN RED",
-    details: ["Single", "7:31"],
-    artwork: {
-      // Served from Apple Music's CDN, resized per screen by
-      // src/lib/image-loader.ts. TODO(asset): optionally use the original
-      // file in /public/releases/ (export it at ~1600px).
-      src: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/54/43/97/54439725-9452-3bb6-fdd2-040b451a7570/cover.jpg/1400x1400bb.jpg",
-      width: 1400,
-      height: 1400,
-      alt: "The First Confession cover by Ayfer Kalsın: hand-drawn eyes on fine threads rise from red lips toward a red heart, a small golden key beside them, on deep crimson.",
-    },
-    artworkCredit: "Artwork by Ayfer Kalsın",
-    // TODO(optional): swap for a smart link once one exists.
-    primary: {
-      id: "release-spotify",
-      label: "Spotify",
-      url: "https://open.spotify.com/track/5mdefxdEzYWQ09s2EWgPIZ",
-    },
-    platforms: [
-      {
-        id: "release-apple-music",
-        platform: "apple-music",
-        label: "Apple Music",
-        url: "https://music.apple.com/us/album/the-first-confession/6824752949?i=6824752950",
-      },
-      {
-        id: "release-youtube-music",
-        platform: "youtube-music",
-        label: "YouTube Music",
-        url: "https://music.youtube.com/watch?v=pJW8aOqnnzE",
-      },
-      {
-        id: "release-beatport",
-        platform: "beatport",
-        label: "Beatport",
-        url: "https://www.beatport.com/release/the-first-confession/7630519",
-      },
-      {
-        id: "release-soundcloud",
-        platform: "soundcloud",
-        label: "SoundCloud",
-        url: null, // TODO(url): track link not found on Komi
-      },
-    ],
-  },
+  icons: [
+    { id: "instagram", icon: "instagram", label: "Instagram", url: "https://www.instagram.com/dancinginredofficial/" },
+    { id: "spotify", icon: "spotify", label: "Spotify", url: "https://open.spotify.com/artist/3cevZJwKC8Sx3EXg6mq3QS" },
+    { id: "soundcloud", icon: "soundcloud", label: "SoundCloud", url: "https://soundcloud.com/in-red-284976248" },
+    { id: "beatport", icon: "beatport", label: "Beatport", url: "https://www.beatport.com/artist/in-red/2379230" },
+    { id: "email", icon: "mail", label: "Email", url: "mailto:confess@dancinginred.com" },
+  ],
 
-  // ── Gatherings ────────────────────────────────────────────────────────
-  // Add one object per upcoming event; remove it once it has passed.
-  // With no events the section is not shown at all.
-  // Example:
-  // {
-  //   id: "2027-02-istanbul",
-  //   name: "Dancing In Red 002",
-  //   date: "2027-02-14",
-  //   time: "22:00 — late",
-  //   city: "Istanbul",
-  //   venue: "Venue name",
-  //   cta: { label: "Tickets", url: "https://..." },
-  // },
-  events: [],
-
-  // ── Inner Circle ──────────────────────────────────────────────────────
-  // Currently the WhatsApp community linked from Komi ("Join the Community").
-  // To move to Laylo or a mailing list: change provider, url and note.
-  community: {
-    provider: "whatsapp",
-    url: "https://chat.whatsapp.com/Lu3oDJZGKNl9xspcuvYAv6",
-    note: "Private community on WhatsApp",
-  },
-
-  // ── Links (order here = order on page) ────────────────────────────────
-  // One row: the duo's own profiles.
-  artist: {
-    name: "IN RED",
-    links: [
-      { id: "artist-spotify", label: "Spotify", url: "https://open.spotify.com/artist/3cevZJwKC8Sx3EXg6mq3QS" },
-      { id: "artist-soundcloud", label: "SoundCloud", url: "https://soundcloud.com/in-red-284976248" },
-      { id: "artist-beatport", label: "Beatport", url: "https://www.beatport.com/artist/in-red/2379230" },
-    ],
-  },
-
-  links: [
+  groups: [
     {
-      id: "link-instagram",
-      label: "Instagram",
-      detail: "@dancinginredofficial",
-      url: "https://www.instagram.com/dancinginredofficial/",
+      title: "DANCING IN RED",
+      items: [
+        {
+          id: "live-kiku-room",
+          title: "IN RED Live @ Kiku Room",
+          detail: "San Diego, Nov 2026 | ‘The First Confession’ Release Party",
+          thumb: "/images/live-kiku-room.webp",
+          url: "https://www.youtube.com/watch?v=yTGn6Jx0Rlk",
+        },
+        {
+          id: "the-first-confession",
+          title: "The First Confession",
+          detail: "Tim Parelias, Leo Bakiri, IN RED",
+          thumb: "/images/the-first-confession.webp",
+          options: [
+            { id: "release-spotify", label: "Spotify", url: "https://open.spotify.com/track/5mdefxdEzYWQ09s2EWgPIZ" },
+            { id: "release-apple-music", label: "Apple Music", url: "https://music.apple.com/us/album/the-first-confession/6824752949?i=6824752950" },
+            { id: "release-youtube-music", label: "YouTube Music", url: "https://music.youtube.com/watch?v=pJW8aOqnnzE" },
+            { id: "release-beatport", label: "Beatport", url: "https://www.beatport.com/release/the-first-confession/7630519" },
+          ],
+        },
+        {
+          id: "community",
+          title: "Join the Community",
+          thumb: "/images/community.webp",
+          url: "https://chat.whatsapp.com/Lu3oDJZGKNl9xspcuvYAv6",
+        },
+      ],
     },
     {
-      id: "link-press-kit",
-      label: "Press kit",
-      detail: "PDF",
-      // TODO(check): set Drive sharing to "Anyone with the link".
-      url: "https://drive.google.com/file/d/1cuht0xZt9r_LQatvYUcVsSNpTj5iWqwD/view",
-    },
-    {
-      id: "link-contact",
-      label: "Contact",
-      detail: "confess@dancinginred.com",
-      url: "mailto:confess@dancinginred.com",
-    },
-    {
-      id: "link-demos",
-      label: "Demo submissions",
-      url: null, // TODO(url): add once a real submission process exists
+      title: "IN RED",
+      items: [
+        {
+          id: "press-kit",
+          title: "Press Kit",
+          thumb: "/images/press-kit.webp",
+          url: "https://drive.google.com/file/d/1cuht0xZt9r_LQatvYUcVsSNpTj5iWqwD/view",
+        },
+      ],
     },
   ],
 
-  profiles: [
-    "https://www.instagram.com/dancinginredofficial/",
-    "https://open.spotify.com/artist/3cevZJwKC8Sx3EXg6mq3QS",
-    "https://soundcloud.com/in-red-284976248",
-    "https://www.beatport.com/artist/in-red/2379230",
-  ],
-
-  footer: {
-    copyright: "© 2026 DANCING IN RED",
-  },
-
-  // Privacy-friendly analytics, off by default. Examples:
-  // { provider: "plausible", domain: "dancinginred.com" }
-  // { provider: "umami", websiteId: "…", scriptSrc: "https://cloud.umami.is/script.js" }
+  // Off by default. e.g. { provider: "plausible", domain: "dancinginred.com" }
   analytics: { provider: "none" },
 };
