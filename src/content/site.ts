@@ -113,7 +113,7 @@ export const site: SiteConfig = {
   ],
 
   // Dates show as soon as there is one, soonest first, and leave the day after.
-  // Events by DANCING IN RED, shown in Label. Shape: see Event in types.ts.
+  // Events by DANCING IN RED, shown in The Label. Shape: see Event in types.ts.
   gatherings: [],
 
   // Every confirmed IN RED performance, whoever organises it, shown in About.

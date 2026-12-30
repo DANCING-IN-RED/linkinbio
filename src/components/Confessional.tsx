@@ -59,7 +59,7 @@ export function Confessional() {
               </a>
             ) : null}
             {menu.pressKit ? <Out id="press-kit" url={site.pressKit}>Press Kit</Out> : null}
-            {menu.label ? <a {...open("label")}>Label (DIR)</a> : null}
+            {menu.label ? <a {...open("label")}>The Label</a> : null}
           </nav>
         </div>
       </div>

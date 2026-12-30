@@ -4,4 +4,4 @@
 :HL["/linkinbio/_next/static/media/atp_casualte_heavy-s.p.3rbxv3y2chabk.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/linkinbio/_next/static/chunks/15l3a_gug1uyn.css","style"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"Le4n7eq4cMSyOa2Bl5Ylv","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"lONFPJw-SYDMspD96Ec7b","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
