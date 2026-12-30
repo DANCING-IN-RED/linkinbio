@@ -2,8 +2,11 @@ import assembly from "@/images/assembly-2-0.webp";
 import honey from "@/images/dont-be-afraid-honey.webp";
 import duo from "@/images/in-red.webp";
 import leo from "@/images/leo-bakiri.webp";
+import booth from "@/images/at-the-booth.webp";
 import kiku from "@/images/live-at-kiku-room.webp";
 import eyes from "@/images/my-eyes-your-eyes.webp";
+import logo from "@/images/logo.webp";
+import kit from "@/images/press-kit.webp";
 import confession from "@/images/the-first-confession.webp";
 import tiedUp from "@/images/tied-up.webp";
 import tim from "@/images/tim-parelias.webp";
@@ -15,8 +18,13 @@ export const site: SiteConfig = {
   description: "DANCING IN RED — independent record label, music and gatherings. Home of IN RED.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://dancinginred.com/linkinbio",
 
-  // The four blocks on the front page. false takes one off.
-  menu: { about: true, newMusic: true, pressKit: true, label: true },
+  // The four cards on the front page. null takes one off.
+  menu: {
+    about: { title: "About", line: "IN RED", image: booth },
+    newMusic: { title: "New Music", line: "The First Confession", image: confession },
+    pressKit: { title: "Press Kit", line: "November 2026", image: kit },
+    label: { title: "The Label", line: "DANCING IN RED", image: logo },
+  },
 
   // Plays silently at the top, in a loop.
   film: { video: "kiku-room.mp4", poster: "kiku-room.webp" },
@@ -45,7 +53,7 @@ export const site: SiteConfig = {
     beatport: "https://www.beatport.com/artist/in-red/2379230",
   },
 
-  // Newest first. The first one is on the front page and large in New Music, the rest follow small.
+  // Newest first. The first one is large in New Music, the rest follow as cards. A new one also goes on the New Music card in `menu`.
   releases: [
     {
       title: "The First Confession",
@@ -78,7 +86,7 @@ export const site: SiteConfig = {
       title: "My Eyes Your Eyes",
       artist: "Tim Parelias, Leo Bakiri, IN RED",
       date: "2026-06-26",
-      note: "My Eyes Your Eyes, Lydian Disco, If I Could Fly",
+      note: "3-track EP",
       cover: { image: eyes, alt: "My Eyes Your Eyes cover: a pearl at the centre of a glass flower" },
       links: {
         spotify: "https://open.spotify.com/album/0m7yYPjWGUYeA4Z2BDX4js",
@@ -102,7 +110,7 @@ export const site: SiteConfig = {
       title: "Tied Up",
       artist: "Tim Parelias, Leo Bakiri",
       date: "2024-11-29",
-      note: "Tied Up, Chamomile",
+      note: "With Chamomile",
       cover: { image: tiedUp, alt: "Tied Up cover: a drawn orange figure with a yellow butterfly head" },
       links: {
         spotify: "https://open.spotify.com/album/2NrjEWoNVJctJwXP54Nd7P",

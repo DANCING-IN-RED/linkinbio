@@ -40,6 +40,9 @@ export type Artist = { name: string; photo?: Picture; links: Links };
 
 export type MenuItem = "about" | "newMusic" | "pressKit" | "label";
 
+/** A block on the front page: picture, title, one small line. */
+export type Card = { title: string; line: string; image: StaticImageData };
+
 export type AnalyticsConfig =
   | { provider: "none" }
   | { provider: "plausible"; domain: string; scriptSrc?: string }
@@ -50,7 +53,7 @@ export type SiteConfig = {
   description: string;
   /** Address of the live page. */
   url: string;
-  menu: Record<MenuItem, boolean>;
+  menu: Record<MenuItem, Card | null>;
   /** The moving picture at the top. Files in /public. */
   film: { video: string; poster: string };
   /** The recorded set. null = off. */

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
 import { site } from "@/content/site";
-import type { Event, Links, Picture, Release, Service } from "@/content/types";
+import type { Card, Event, Links, Picture, Release, Service } from "@/content/types";
 import logo from "@/images/logo.webp";
 import { trackAttrs } from "@/lib/analytics";
 import { linkTargetProps, longDate, shortDate } from "@/lib/format";
@@ -24,12 +24,12 @@ const rooms = (
     ["about", menu.about],
     ["music", menu.newMusic],
     ["label", menu.label],
-  ] as [View, boolean][]
-).flatMap(([room, on]) => (on ? [room] : []));
+  ] as [View, Card | null][]
+).flatMap(([room, card]) => (card ? [room] : []));
 
 /**
  * Black and red only.
- * The front page is one screen: film and logo, profiles, four red blocks.
+ * The front page is one screen: film and logo, profiles, four cards.
  * Press Kit opens the PDF; the other three open a room that takes its place.
  */
 export function Confessional() {
@@ -47,19 +47,11 @@ export function Confessional() {
         </div>
         <div className={s.side}>
           <Pills id="social" name={site.name} links={site.socials} />
-          <nav className={s.bars} aria-label={site.name}>
-            {menu.about ? <a {...open("about")}>About</a> : null}
-            {menu.newMusic ? (
-              <a {...open("music")} className={s.new}>
-                <span>
-                  New Music
-                  <span className={s.small}>{latest.title}</span>
-                </span>
-                <Image src={latest.cover.image} alt="" preload />
-              </a>
-            ) : null}
-            {menu.pressKit ? <Out id="press-kit" url={site.pressKit}>Press Kit</Out> : null}
-            {menu.label ? <a {...open("label")}>The Label</a> : null}
+          <nav className={s.cards} aria-label={site.name}>
+            {menu.about ? <a {...open("about")} className={s.card}><Face {...menu.about} /></a> : null}
+            {menu.newMusic ? <a {...open("music")} className={s.card}><Face {...menu.newMusic} /></a> : null}
+            {menu.pressKit ? <Out id="press-kit" url={site.pressKit} className={s.card}><Face {...menu.pressKit} /></Out> : null}
+            {menu.label ? <a {...open("label")} className={s.card}><Face {...menu.label} /></a> : null}
           </nav>
         </div>
       </div>
@@ -95,16 +87,14 @@ export function Confessional() {
         <Latest {...latest} />
         <div className={s.wall}>
           {earlier.map((r) => (
-            <article key={r.title}>
-              <Shot {...r.cover} />
-              <h3 className={s.subtitle}>{r.title}</h3>
-              <p className={s.small}>
-                {r.artist}
-                <br />
-                {r.date.slice(0, 4)}
-              </p>
-              {r.note ? <p className={s.small}>{r.note}</p> : null}
-              <Icons id={r.title} name={r.title} links={r.links} />
+            <article key={r.title} className={s.card}>
+              <Image src={r.cover.image} alt={r.cover.alt} loading="lazy" />
+              <div className={s.face}>
+                <h3 className={s.subtitle}>{r.title}</h3>
+                <p className={s.small}>{r.artist}</p>
+                {r.note ? <p className={s.small}>{r.note}</p> : null}
+                <Icons id={r.title} name={r.title} links={r.links} />
+              </div>
             </article>
           ))}
         </div>
@@ -141,6 +131,18 @@ export function Confessional() {
         <Dates events={gatherings} />
       </Room>
     </main>
+  );
+}
+
+function Face({ title, line, image }: Card) {
+  return (
+    <>
+      <Image src={image} alt="" preload />
+      <span className={s.face}>
+        <span className={s.name}>{title}</span>
+        <span className={s.small}>{line}</span>
+      </span>
+    </>
   );
 }
 

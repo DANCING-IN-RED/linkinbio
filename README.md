@@ -26,7 +26,7 @@ Two colours only: black and the logo's red. Open `src/content/site.ts`:
 
 | To… | Change |
 | --- | --- |
-| add a release | copy a block in `releases` (newest first), put the cover in `src/images/` (WebP, about 800px) and import it at the top. The first release is on the front page and large in New Music, the rest follow small. |
+| add a release | copy a block in `releases` (newest first), put the cover in `src/images/` (WebP, about 800px) and import it at the top. The first release is large in New Music, the rest follow as cards. Put the new title and cover on the New Music card in `menu` too. |
 | change a streaming link | the `links` of that release |
 | add a gathering or a tour date | `gatherings` (events by the label) or `tourDates` (IN RED performances): `{ name: "…", date: "2027-02-14", venue: "…", city: "City, Country", link: { label: "Tickets", url: "https://…" } }`. `name` and `link` are optional. Gatherings show in The Label, tour dates in About, soonest first, and leave by themselves the day after. |
 | change the live set | `live` (`null` is off) |
@@ -36,7 +36,7 @@ Two colours only: black and the logo's red. Open `src/content/site.ts`:
 | change the WhatsApp invite | `innerCircle` |
 | change photographs | replace the file in `src/images/` under the same name |
 | change the label text | `label` |
-| take a block off the front page | `menu` |
+| change a card on the front page | `menu`: title, small line, picture (`null` takes it off) |
 
 Only add real links. After a change, run `npm run build:pages`, commit and push.
 
