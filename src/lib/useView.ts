@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 
-export type View = "about" | "discography";
+export type View = "about" | "music" | "label";
 
 const subscribe = (cb: () => void) => {
   window.addEventListener("hashchange", cb);
@@ -12,7 +12,12 @@ const subscribe = (cb: () => void) => {
     window.removeEventListener("popstate", cb);
   };
 };
-const read = () => window.location.hash.slice(1).replace(/^in-red$/, "about"); // #in-red was About's first address
+// Addresses that were live before.
+const moved: Record<string, View> = { "in-red": "about", "tour-dates": "about", discography: "music", gatherings: "label" };
+const read = () => {
+  const hash = window.location.hash.slice(1);
+  return moved[hash] ?? hash;
+};
 
 /**
  * Which room is open, kept in the address (#about) so the phone's own back

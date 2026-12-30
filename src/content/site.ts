@@ -15,27 +15,13 @@ export const site: SiteConfig = {
   description: "DANCING IN RED — independent record label, music and gatherings. Home of IN RED.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://dancinginred.com/linkinbio",
 
-  // The menu at the bottom. false takes a line off.
-  menu: {
-    innerCircle: true,
-    contact: true,
+  // The four blocks on the front page. false takes one off.
+  menu: { about: true, newMusic: true, pressKit: true, label: true },
 
-    about: true,
-    discography: true,
-    bookings: true,
-    pressKit: true,
-  },
-
-  // Plays silently behind the screen at the top, in a loop.
+  // Plays silently at the top, in a loop.
   film: { video: "kiku-room.mp4", poster: "kiku-room.webp" },
 
-  // Both lines are our own: the YouTube description and the launch carousel.
-  confession: {
-    question: "How do you confess?",
-    line: "Expressing through music what we don’t always say out loud.",
-    subject: "My confession",
-  },
-
+  // The recorded set, in New Music.
   live: {
     title: "Live at Kiku Room",
     detail: "The full set from The First Confession release party, San Diego",
@@ -59,7 +45,7 @@ export const site: SiteConfig = {
     beatport: "https://www.beatport.com/artist/in-red/2379230",
   },
 
-  // Newest first. The first one is shown large, the next two small, all of them in Discography.
+  // Newest first. The first one is on the front page and large in New Music, the rest follow small.
   releases: [
     {
       title: "The First Confession",
@@ -126,12 +112,21 @@ export const site: SiteConfig = {
     },
   ],
 
-  // Dates show under the music as soon as there is one, soonest first.
-  // Events by DANCING IN RED. Shape: see Event in types.ts.
+  // Dates show as soon as there is one, soonest first, and leave the day after.
+  // Events by DANCING IN RED, shown in Label. Shape: see Event in types.ts.
   gatherings: [],
 
-  // Every confirmed IN RED performance, whoever organises it.
+  // Every confirmed IN RED performance, whoever organises it, shown in About.
   tourDates: [],
+
+  // Word for word from the launch carousel.
+  label: {
+    text: [
+      "An Independent Record Label & Creative World.",
+      "DANCING IN RED is a home for our sound, free from rules and creative limitations.",
+      "At its heart is confession: expressing through music what we don’t always say out loud.",
+    ],
+  },
 
   about: {
     photo: { image: duo, alt: "IN RED: two men standing against a red wall, one blurred in motion" },

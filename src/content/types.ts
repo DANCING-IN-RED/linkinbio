@@ -38,13 +38,7 @@ export type Event = {
 
 export type Artist = { name: string; photo?: Picture; links: Links };
 
-export type MenuItem =
-  | "innerCircle"
-  | "contact"
-  | "about"
-  | "discography"
-  | "bookings"
-  | "pressKit";
+export type MenuItem = "about" | "newMusic" | "pressKit" | "label";
 
 export type AnalyticsConfig =
   | { provider: "none" }
@@ -59,8 +53,6 @@ export type SiteConfig = {
   menu: Record<MenuItem, boolean>;
   /** The moving picture at the top. Files in /public. */
   film: { video: string; poster: string };
-  /** The red field. Pressing it writes to `email`. null = off. */
-  confession: { question: string; line: string; subject: string } | null;
   /** The recorded set. null = off. */
   live: { title: string; detail: string; cover: Picture; url: string } | null;
   innerCircle: string;
@@ -71,6 +63,8 @@ export type SiteConfig = {
   releases: Release[];
   gatherings: Event[];
   tourDates: Event[];
+  /** The label's own page. */
+  label: { text: string[] };
   about: {
     photo: Picture;
     biography: string[];
