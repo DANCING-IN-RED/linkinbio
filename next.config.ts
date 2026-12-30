@@ -19,10 +19,6 @@ const nextConfig: NextConfig = {
   basePath,
   trailingSlash: true,
   devIndicators: false,
-  // Design previews (page.preview.tsx) exist only in `npm run dev`; the
-  // published build never contains them.
-  pageExtensions:
-    process.env.NODE_ENV === "development" ? ["preview.tsx", "tsx", "ts"] : ["tsx", "ts"],
   images: {
     loader: "custom",
     loaderFile: "./src/lib/image-loader.ts",

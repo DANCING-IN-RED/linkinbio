@@ -22,20 +22,19 @@ Requires Node 20+.
 
 ## Updating content
 
-The page has the same content and order as the old Komi page: photo, R logo,
-icons, items. Open `src/content/site.ts`:
+One window in a dark wall, a short menu, and the picture behind the screen.
+Open `src/content/site.ts`:
 
-- `photo`, `logo`: the two images at the top.
-- `icons`: the row of icon links (Instagram, Spotify, SoundCloud, Beatport, email).
-- `groups`: the headings and the rows under them. A row has a `title`, an
-  optional `detail`, a square `thumb` (about 224px, in `public/images/`) and
-  either a `url`, or `options` (a list that opens under the row, used for the
-  streaming services).
-- `title`, `description`, `shareImage`: browser tab and social preview.
+- `releases`: Music. Newest first; the newest cover sits behind the screen. Put covers in `src/images/`.
+- `gatherings`: while this is empty, Gatherings is not in the menu. Add an event and it appears.
+- `innerCircle`, `pressKit`, `email`: The Inner Circle, Press Kit, Contact.
+- `inRed`: the duo's photo and profiles.
+- `socials`: the small icons.
 
 Only add real links. After a change, run `npm run build:pages`, commit and push.
 
-The original R logo files are in `brand/` (not published).
+The original R logo files are in `brand/` (not published). The two directions
+that were not chosen (Veil, Eye) are in the git history, commit `571d52f`.
 
 ---
 
@@ -70,13 +69,8 @@ git add -A && git commit -m "Update links" && git push
 
 ### Images on a static host
 
-Next's image optimiser needs a server, so `src/lib/image-loader.ts` asks the
-CDNs that host the artwork for the right size instead (Apple Music artwork is
-served as WebP at the width the screen needs). Files in `public/` are served
-as-is, so export a local cover at about 1600px.
-
-Komi blocks its images from being shown on other sites, so never point
-an image at `cdn.komi.io`.
+There is no image server, so files are served as they are. Export a cover at
+about 1200px as WebP.
 
 ## Moving to dancinginred.com/linkinbio (later)
 
@@ -112,7 +106,7 @@ analytics: { provider: "umami", websiteId: "…", scriptSrc: "https://cloud.umam
 ```
 
 The provider records page visits. Clicks are sent as custom events:
-`Release Link Click`, `Event RSVP Click`, `Community Signup Click`, `Outbound Link Click`.
+`Outbound Link Click`.
 Each carries `id` (from `site.ts`) and `url`. See `src/lib/analytics.ts`.
 
 ---
@@ -121,16 +115,15 @@ Each carries `id` (from `site.ts`) and `url`. See `src/lib/analytics.ts`.
 
 ```
 src/
-  content/site.ts     all content
-  content/types.ts    its shape
-  app/page.tsx        the page
-  app/layout.tsx      fonts, metadata
-  app/globals.css     colours, type sizes, paper grain
-  components/         icons, optional analytics
-  fonts/              ATP Casualte Heavy
-public/images/        photo and thumbnails
+  content/site.ts                all content
+  content/types.ts               its shape
+  components/Confessional.tsx    the page
+  components/Confessional.module.css
+  lib/useView.ts                 opening and closing Music, IN RED, Gatherings
+  images/                        wall, screen, cover, photo
+  fonts/                         ATP Casualte Heavy
+scripts/window/                  renders the wall and screen (Blender)
 ```
 
-- **Colour:** the cover's red `#800B0D` and the logo's pale `#E1D9D7`.
-- **Type:** ATP Casualte Heavy (Typeparties) for headings, a Latin subset of the supplied OTF. Instrument Sans (OFL) for everything else.
-- **Grain:** `src/assets/grain.png`, made by `scripts/make-grain.mjs`.
+- **Type:** ATP Casualte Heavy (Typeparties) for names, a Latin subset of the supplied OTF. Instrument Sans (OFL) for everything else.
+- **Wall and screen:** 3D renders made for this page; the R is the supplied logo, used as the lamp's shape.

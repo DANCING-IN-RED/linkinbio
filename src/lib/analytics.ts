@@ -6,10 +6,9 @@
  * site.ts → analytics. With provider "none" nothing leaves the browser.
  */
 
-export type TrackKind = "release" | "outbound";
+export type TrackKind = "outbound";
 
 export const TRACK_EVENT_NAMES: Record<TrackKind, string> = {
-  release: "Release Link Click",
   outbound: "Outbound Link Click",
 };
 

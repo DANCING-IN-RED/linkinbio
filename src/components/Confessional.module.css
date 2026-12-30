@@ -1,0 +1,235 @@
+/*
+ * --w is the outer width of the window. In the rendered wall (scripts/window)
+ * the window is 23.14% of the image width, the clear opening inside it 19.25%.
+ */
+.stage {
+  --w: max(9.5rem, min(72vw, 37svh, 100svh - 25.5rem));
+  --edge: 1.75rem;
+  --top: calc(max(1.5rem, 6svh) + env(safe-area-inset-top));
+  position: relative;
+  min-height: 100svh;
+  overflow: clip;
+}
+
+/* ── The wall, the window and its screen ───────────────────────────── */
+
+.wall {
+  position: absolute;
+  left: calc(var(--edge) + var(--w) / 2);
+  top: calc(var(--top) + var(--w) / 2);
+  width: calc(var(--w) / 0.2314);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+.plaster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask-image: radial-gradient(closest-side, #000 45%, transparent);
+}
+.opening {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 19.25%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  overflow: hidden;
+  background: #050101;
+}
+/* Shadow the frame casts on whatever is behind the screen. */
+.opening::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0.15rem 0.3rem 0.7rem rgb(0 0 0 / 0.6);
+  pointer-events: none;
+}
+.picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* never cropped */
+  opacity: 0;
+  transition: opacity 0s 950ms; /* stays until the screen has closed */
+}
+.picture[data-on="true"] {
+  opacity: 1;
+  transition: none;
+}
+.screen {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transition: translate 950ms cubic-bezier(0.45, 0, 0.1, 1);
+}
+.screen img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.lamp {
+  opacity: 0.9;
+  transition: opacity 700ms ease;
+}
+.stage[data-view="music"] .screen,
+.stage[data-view="in-red"] .screen {
+  translate: -101% 0;
+}
+.stage[data-view="gatherings"] .lamp {
+  opacity: 0.3;
+}
+
+/* ── The words ─────────────────────────────────────────────────────── */
+
+.side {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  padding: calc(var(--top) + var(--w) + clamp(1rem, 3.6svh, 2.25rem)) var(--edge) calc(max(0.75rem, 2.5svh) + env(safe-area-inset-bottom));
+}
+.panel {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 200ms ease, visibility 0s 200ms;
+}
+.panel[data-on="true"] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 500ms ease 300ms, visibility 0s;
+}
+
+.name {
+  font-family: var(--font-casualte);
+  font-size: 1.75rem;
+  line-height: 1;
+  text-transform: uppercase;
+  outline: none;
+}
+.menu,
+.links {
+  display: grid;
+  justify-items: start;
+  margin-top: clamp(0.25rem, 1.6svh, 1rem);
+}
+.menu a,
+.links a {
+  display: flex;
+  align-items: center;
+  min-height: clamp(2.75rem, 5.7svh, 3.125rem);
+  font-size: 1.5rem;
+  letter-spacing: -0.022em;
+  line-height: 1;
+  transition: opacity 300ms ease;
+}
+.menu .address {
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+}
+.links a {
+  min-height: 2.75rem;
+  font-size: 1.3125rem;
+}
+.detail {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  opacity: 0.75;
+}
+.entry + .entry {
+  margin-top: 2.5rem;
+}
+
+.socials {
+  display: flex;
+  margin: auto 0 0 -0.84rem; /* icons, not their tap areas, meet the edge */
+}
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  opacity: 0.7;
+  transition: opacity 300ms ease;
+}
+.socials svg {
+  width: 1.0625rem;
+  height: 1.0625rem;
+}
+.back {
+  min-height: 2.75rem;
+  margin-top: auto;
+  padding-right: 1.5rem;
+  font-size: 0.9375rem;
+  opacity: 0.7;
+  cursor: pointer;
+  transition: opacity 300ms ease;
+}
+
+@media (hover: hover) {
+  .menu:has(a:hover) a:not(:hover),
+  .links:has(a:hover) a:not(:hover) {
+    opacity: 0.45;
+  }
+  .socials a:hover,
+  .back:hover {
+    opacity: 1;
+  }
+}
+
+/* Wide: the words stand beside the window, between its top and bottom edge. */
+@media (min-width: 48rem) {
+  .stage {
+    --w: clamp(18rem, 48svh, 27rem);
+    --center: calc(50vw - 7.75rem);
+  }
+  .wall {
+    left: var(--center);
+    top: 50svh;
+  }
+  .side {
+    position: absolute;
+    left: calc(var(--center) + var(--w) / 2 + 3.75rem);
+    top: calc(50svh - var(--w) / 2);
+    width: 17rem;
+    min-height: var(--w);
+    padding: 0;
+  }
+  .menu {
+    margin-block: auto;
+  }
+  .socials,
+  .back {
+    margin-bottom: -0.8rem;
+  }
+}
+
+/* ── Arrival: the lamp comes up behind the screen, once ────────────── */
+
+@media (prefers-reduced-motion: no-preference) {
+  .lamp {
+    animation: appear 2200ms cubic-bezier(0.5, 0, 0.3, 1) 200ms backwards;
+  }
+  .side {
+    animation: appear 900ms ease 250ms backwards;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen,
+  .picture,
+  .lamp,
+  .panel {
+    transition: none !important;
+  }
+}

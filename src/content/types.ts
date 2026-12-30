@@ -1,31 +1,30 @@
+import type { StaticImageData } from "next/image";
+
 /** Shapes for the content in site.ts. */
 
-export type IconName = "instagram" | "spotify" | "soundcloud" | "beatport" | "mail";
-
-export type ImageAsset = {
-  /** Path in /public. */
-  src: string;
-  width: number;
-  height: number;
-  alt: string;
-};
+export type IconName = "instagram" | "spotify" | "soundcloud" | "beatport";
 
 export type Destination = { id: string; label: string; url: string };
 
-export type IconLink = Destination & { icon: IconName };
+export type Picture = { image: StaticImageData; alt: string };
 
-export type Item = {
-  id: string;
+export type Release = {
   title: string;
-  /** Small second line. */
-  detail?: string;
-  /** Square image in /public, about 224px. */
-  thumb: string;
-} & (
-  | { url: string }
-  /** Tapping the row opens this list instead of leaving the page. */
-  | { options: Destination[] }
-);
+  artist: string;
+  /** Shown as written, e.g. "27 November 2026". */
+  date: string;
+  cover: Picture;
+  links: Destination[];
+};
+
+export type Gathering = {
+  name: string;
+  /** Shown as written, e.g. "14 February 2027, 22:00". */
+  when: string;
+  where: string;
+  /** e.g. { id: "tickets-002", label: "Tickets", url: "https://…" } */
+  link: Destination;
+};
 
 export type AnalyticsConfig =
   | { provider: "none" }
@@ -34,17 +33,15 @@ export type AnalyticsConfig =
 
 export type SiteConfig = {
   name: string;
-  /** Browser tab and social preview title. */
-  title: string;
   description: string;
   /** Address of the live page. */
   url: string;
-  /** Image shown when the link is shared. */
-  shareImage: ImageAsset;
-  theme: { background: string; ink: string };
-  photo: ImageAsset;
-  logo: ImageAsset;
-  icons: IconLink[];
-  groups: { title: string; items: Item[] }[];
+  releases: Release[];
+  gatherings: Gathering[];
+  innerCircle: string;
+  inRed: { members: string; photo: Picture; links: Destination[] };
+  pressKit: string;
+  email: string;
+  socials: (Destination & { icon: IconName })[];
   analytics: AnalyticsConfig;
 };

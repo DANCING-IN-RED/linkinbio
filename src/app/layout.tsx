@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import type { CSSProperties } from "react";
 import { Instrument_Sans } from "next/font/google";
 import localFont from "next/font/local";
 import { site } from "@/content/site";
@@ -23,11 +22,9 @@ const display = localFont({
   display: "swap",
 });
 
-const { title, shareImage } = site;
-
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: { default: title, template: `%s — ${site.name}` },
+  metadataBase: new URL(new URL(site.url).origin),
+  title: site.name,
   description: site.description,
   applicationName: site.name,
   alternates: { canonical: site.url },
@@ -35,40 +32,29 @@ export const metadata: Metadata = {
     type: "website",
     url: site.url,
     siteName: site.name,
-    title,
+    title: site.name,
     description: site.description,
-    images: [{ url: shareImage.src, width: shareImage.width, height: shareImage.height, alt: shareImage.alt }],
   },
   twitter: {
     card: "summary_large_image",
-    title,
+    title: site.name,
     description: site.description,
-    images: [shareImage.src],
   },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: site.theme.background,
+  themeColor: "#0c0101",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
 };
 
-const themeVars = {
-  "--c-bg": site.theme.background,
-  "--c-ink": site.theme.ink,
-} as CSSProperties;
-
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${sans.variable} ${display.variable} antialiased`}
-      style={themeVars}
-    >
-      <body className="min-h-dvh bg-bg text-ink">
+    <html lang="en" className={`${sans.variable} ${display.variable}`}>
+      <body>
         {children}
         <OutboundTracker />
         <AnalyticsScript />

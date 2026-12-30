@@ -1,7 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
-import { views, type View } from "./content";
+import { site } from "@/content/site";
+
+export type View = "music" | "gatherings" | "in-red";
+const views: View[] = ["music", "in-red", ...(site.gatherings.length ? (["gatherings"] as const) : [])];
 
 const subscribe = (cb: () => void) => {
   window.addEventListener("hashchange", cb);
@@ -36,7 +39,7 @@ export function useView() {
 
   useEffect(() => {
     if (view === last.current) return;
-    const target = view ? `[data-room="${view}"] [data-focus]` : `[data-open="${last.current}"]`;
+    const target = view ? `[data-room="${view}"] h2` : `[data-open="${last.current}"]`;
     document.querySelector<HTMLElement>(target)?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
     last.current = view;

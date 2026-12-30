@@ -1,82 +1,28 @@
 @import "tailwindcss";
 
-/*
- * DANCING IN RED — design tokens
- *
- * Two colours, both taken from brand assets and injected on <html> from
- * src/content/site.ts (theme):
- *   --c-bg   the ground of The First Confession artwork
- *   --c-ink  the official pale colour of the R logo
- * Everything else is mixed from those two.
- */
 :root {
-  --c-bg: #800b0d;
-  --c-ink: #e1d9d7;
-  --c-muted: color-mix(in srgb, var(--c-ink) 76%, var(--c-bg)); /* ≥ 4.5:1 */
-  --c-rule: color-mix(in srgb, var(--c-ink) 26%, var(--c-bg));
+  --ground: #0c0101; /* the wall where no light reaches it */
+  --ivory: #eadfd2;
 }
 
-@theme inline {
-  --color-bg: var(--c-bg);
-  --color-ink: var(--c-ink);
-  --color-muted: var(--c-muted);
-  --color-rule: var(--c-rule);
-
-  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-casualte), var(--font-instrument-sans), ui-sans-serif, sans-serif;
-
-  /* Type scale */
-  --text-small: 0.8125rem; /* 13 — captions, details */
-  --text-small--line-height: 1.45;
-  --text-body: 0.9375rem; /* 15 — body, name */
-  --text-body--line-height: 1.45;
-  --text-row: 1.125rem; /* 18 — link rows */
-  --text-row--line-height: 1.25;
-  --text-heading: 1.375rem; /* 22 — section headings */
-  --text-heading--line-height: 1.15;
-}
-
-/* ── Base ──────────────────────────────────────────────────────────── */
-
-/*
- * The ground is the cover's own paper: a fine grain matched to the grain
- * measured on the artwork (scripts/make-grain.mjs) plus two very soft
- * patches like the uneven wash of the painting.
- */
 html {
-  background-color: var(--c-bg);
-  background-image:
-    radial-gradient(60% 45% at 18% 12%, rgb(255 70 60 / 0.045), transparent 70%),
-    radial-gradient(70% 55% at 85% 70%, rgb(40 0 0 / 0.07), transparent 70%),
-    url("../assets/grain.png");
-  background-size: 100% 100%, 100% 100%, 128px 128px;
-  background-repeat: no-repeat, no-repeat, repeat;
-  color: var(--c-ink);
+  background: var(--ground);
+  color: var(--ivory);
   -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  font-family: var(--font-sans);
-  font-size: var(--text-body);
-  line-height: 1.45;
-  overflow-x: clip;
+  font-family: var(--font-instrument-sans), sans-serif;
 }
 
 ::selection {
-  background: var(--c-ink);
-  color: var(--c-bg);
+  background: var(--ivory);
+  color: var(--ground);
 }
 
 :focus-visible {
-  outline: 1.5px solid var(--c-ink);
-  outline-offset: 3px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
+  outline: 1.5px solid var(--ivory);
+  outline-offset: 2px;
 }
