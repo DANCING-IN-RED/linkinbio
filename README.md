@@ -22,11 +22,11 @@ Requires Node 20+.
 
 ## Updating content
 
-The logo behind a screen, two headers with their links, and the picture behind it. Two colours only.
+The logo, two headers with their links, and the picture behind it. Two colours only.
 **DANCING IN RED** holds Music, Gatherings, The Inner Circle and Contact. **IN RED** holds Profile and Press Kit.
 Open `src/content/site.ts`:
 
-- `releases`: Music. Newest first; the newest cover sits behind the screen. Put covers in `src/images/`.
+- `releases`: Music. Newest first; the newest cover sits behind the logo. Put covers in `src/images/`.
 - `gatherings`: while this is empty, Gatherings is not in the menu. Add an event and it appears.
 - `innerCircle`, `pressKit`, `email`: The Inner Circle, Press Kit, Contact.
 - `inRed`: the duo's photo and profiles.
@@ -121,9 +121,8 @@ src/
   components/Confessional.tsx    the page
   components/Confessional.module.css
   lib/useView.ts                 opening and closing Music, IN RED, Gatherings
-  images/                        screen, cover, photo
+  images/                        logo, cover, photo
   fonts/                         ATP Casualte Heavy
-scripts/screen.py                draws the screen from the supplied logo
 ```
 
 - **Colour:** black `#000` and the logo file's own red `#9B0B00`. Nothing else, except inside the cover and the photo. This red is dark on black, so keep text large and heavy, never faded.

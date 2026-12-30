@@ -9,7 +9,7 @@ export const site: SiteConfig = {
     "DANCING IN RED — independent record label, music and gatherings. Home of IN RED.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://dancinginred.com/linkinbio",
 
-  // Music. Newest first; the newest cover is the picture behind the screen.
+  // Music. Newest first; the newest cover is the picture behind the logo.
   releases: [
     {
       title: "The First Confession",

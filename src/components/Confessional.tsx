@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState, type ReactNode } from "react";
 import { site } from "@/content/site";
 import type { Destination } from "@/content/types";
-import screen from "@/images/screen.webp";
+import logo from "@/images/logo.webp";
 import { trackAttrs } from "@/lib/analytics";
 import { linkTargetProps } from "@/lib/format";
 import { useView, type View } from "@/lib/useView";
@@ -12,9 +12,9 @@ import { Icon } from "./Icon";
 import s from "./Confessional.module.css";
 
 /**
- * Red on black, nothing else. The mark is the lamp behind a screen.
+ * Red on black, nothing else.
  * Two headers, the label and the duo, each with its links. Music and Profile
- * slide the screen aside; the picture is behind it.
+ * slide the logo aside; the picture is behind it.
  */
 export function Confessional() {
   const { view, open, close } = useView();
@@ -38,7 +38,7 @@ export function Confessional() {
             data-on={view === p.id}
           />
         ))}
-        <Image src={screen} alt="" preload className={s.screen} />
+        <Image src={logo} alt="" preload className={s.logo} />
       </div>
 
       <main className={s.side}>

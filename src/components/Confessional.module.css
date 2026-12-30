@@ -8,7 +8,7 @@
   overflow: clip;
 }
 
-/* ── The opening and its screen ────────────────────────────────────── */
+/* ── The logo, and the pictures behind it ────────────────────────────────────── */
 
 .opening {
   position: absolute;
@@ -26,13 +26,13 @@
   object-fit: contain; /* never cropped */
   object-position: left;
   opacity: 0;
-  transition: opacity 0s 950ms; /* stays until the screen has closed */
+  transition: opacity 0s 950ms; /* stays until the logo is back */
 }
 .picture[data-on="true"] {
   opacity: 1;
   transition: none;
 }
-.screen {
+.logo {
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -40,8 +40,8 @@
   height: 100%;
   transition: translate 950ms cubic-bezier(0.45, 0, 0.1, 1);
 }
-.stage[data-view="music"] .screen,
-.stage[data-view="in-red"] .screen {
+.stage[data-view="music"] .logo,
+.stage[data-view="in-red"] .logo {
   translate: -101% 0;
 }
 
@@ -168,10 +168,10 @@
   }
 }
 
-/* ── Arrival: the light comes up behind the screen, once ────────────── */
+/* ── Arrival: the logo comes up out of the dark, once ────────────── */
 
 @media (prefers-reduced-motion: no-preference) {
-  .screen {
+  .logo {
     animation: appear 2200ms cubic-bezier(0.5, 0, 0.3, 1) 200ms backwards;
   }
   .side {
@@ -184,7 +184,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .screen,
+  .logo,
   .picture,
   .panel {
     transition: none !important;
