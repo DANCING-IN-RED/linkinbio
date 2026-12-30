@@ -1,181 +1,295 @@
-/* --w is the width of the opening. Two colours only: --black and --red. */
+/*
+ * Two colours only: --black and --red.
+ * --w     width of the logo, and of the picture that takes its place
+ * --left  where it stands, from the left
+ * --top   where it stands, from the top
+ * --rows  menu lines in the longer column (set by the page), so the logo is as
+ *         large as the screen allows with everything still on it
+ */
 .stage {
-  --w: max(8rem, min(68vw, 32svh, 100svh - 29rem));
-  --edge: 1.75rem;
-  --top: calc(max(1.5rem, 6svh) + env(safe-area-inset-top));
+  --edge: clamp(1.25rem, 7vw, 1.75rem);
+  --header: clamp(2rem, 10.8vw, 2.75rem);
+  --link: clamp(1.625rem, 8vw, 2.125rem);
+  --col: min(100vw - 2 * var(--edge), 30rem);
+  --gap: clamp(1rem, 3svh, 2rem);
+  --top: calc(max(1rem, 4svh) + env(safe-area-inset-top));
+  --bottom: calc(max(0.5rem, 1.5svh) + env(safe-area-inset-bottom));
+  --w: max(7.5rem, min(var(--col), 100svh - var(--top) - var(--gap) - var(--bottom) - var(--header) - 6.25rem - var(--rows) * 2.75rem));
+  --left: calc((100vw - var(--col)) / 2);
   position: relative;
   min-height: 100svh;
   overflow: clip;
 }
 
-/* ── The logo, and the pictures behind it ────────────────────────────────────── */
+/* ── The logo ──────────────────────────────────────────────────────── */
 
 .opening {
   position: absolute;
-  left: var(--edge);
+  z-index: 1;
+  left: var(--left);
   top: var(--top);
   width: var(--w);
   aspect-ratio: 1;
   overflow: hidden;
-}
-.picture {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain; /* never cropped */
-  object-position: left;
-  opacity: 0;
-  transition: opacity 0s 950ms; /* stays until the logo is back */
-}
-.picture[data-on="true"] {
-  opacity: 1;
-  transition: none;
+  pointer-events: none;
 }
 .logo {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
   width: 100%;
   height: 100%;
   transition: translate 950ms cubic-bezier(0.45, 0, 0.1, 1);
 }
-.stage[data-view="music"] .logo,
-.stage[data-view="in-red"] .logo {
+.stage:is([data-view="music"], [data-view="about"], [data-view="discography"]) .logo {
   translate: -101% 0;
 }
 
-/* ── The words ─────────────────────────────────────────────────────── */
+/* ── Rooms: the menu is one, and only one is open ──────────────────── */
 
-.side {
-  position: relative;
-  display: grid;
+.room {
+  display: none;
   min-height: 100svh;
-  padding: calc(var(--top) + var(--w) + clamp(1rem, 3.6svh, 2.25rem)) var(--edge) calc(max(0.75rem, 2.5svh) + env(safe-area-inset-bottom));
-}
-.panel {
-  grid-area: 1 / 1;
-  display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 200ms ease, visibility 0s 200ms;
+  padding: var(--top) var(--left) 0;
 }
-.panel[data-on="true"] {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 500ms ease 300ms, visibility 0s;
+.room[data-on="true"] {
+  display: flex;
+}
+.spread {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--gap);
+}
+.spread + .spread {
+  margin-top: 3.5rem;
+}
+.slot {
+  flex: none;
+  width: var(--w);
+}
+div.slot {
+  aspect-ratio: 1;
+}
+.shot {
+  display: block;
+  height: auto; /* never cropped */
+}
+.shot:not(.slot) {
+  width: 100%;
+}
+.words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
 }
 
-.name {
+/* ── Type ──────────────────────────────────────────────────────────── */
+
+.header,
+.title,
+.subtitle,
+.menu a,
+.back button {
   font-family: var(--font-casualte);
-  font-size: clamp(2.25rem, 5.6svh, 3rem);
   line-height: 1;
+  outline-offset: 2px;
+}
+.header,
+.title,
+.subtitle {
   text-transform: uppercase;
+}
+.header {
+  font-size: var(--header);
+  white-space: nowrap;
+}
+.title {
+  font-size: var(--header);
+  text-wrap: balance;
+}
+.title:focus {
   outline: none;
 }
-.group + .group {
-  margin-top: clamp(0.5rem, 2.4svh, 1.5rem);
+.subtitle {
+  margin-top: 0.875rem;
+  font-size: 1.75rem;
 }
-.links {
+.text,
+.small,
+.line {
+  font-weight: 600;
+}
+.text {
+  max-width: 34ch;
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+.small {
+  margin-top: 0.375rem;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+/* ── Links ─────────────────────────────────────────────────────────── */
+
+.menus {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.menu {
   display: grid;
   justify-items: start;
-  margin-top: clamp(0rem, 0.6svh, 0.5rem);
+  margin-top: 0.375rem;
 }
-.links a {
+.menu a {
   display: flex;
   align-items: center;
   min-width: 2.75rem;
   min-height: 2.75rem;
-  font-family: var(--font-casualte);
-  font-size: clamp(1.625rem, 4svh, 2.125rem);
-  line-height: 1;
-  text-underline-offset: 0.16em;
-  text-decoration-thickness: 0.07em;
+  font-size: var(--link);
+  white-space: nowrap;
 }
-.links .address {
-  font-size: 1.5rem;
-}
-.detail {
-  margin-top: 0.5rem;
+.line {
+  display: flex;
+  justify-content: space-between;
+  min-height: 2.75rem;
   font-size: 1.0625rem;
-  font-weight: 600;
 }
-.entry + .entry {
-  margin-top: 2.5rem;
+.line > * {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  align-content: center;
 }
-
-.socials {
+.icons {
   display: flex;
   margin: auto 0 0 -0.75rem; /* icons, not their tap areas, meet the edge */
 }
-.socials a {
+.words > .text ~ .icons {
+  margin-top: 0.75rem;
+}
+:is(.pair, .wall) .icons {
+  margin-top: 0.25rem;
+}
+.icons a {
   display: grid;
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
 }
-.socials svg {
+.icons svg {
   width: 1.25rem;
   height: 1.25rem;
 }
+.room > .spread:only-child {
+  padding-bottom: var(--bottom);
+}
+
+/* Always within reach, also halfway down a long room. */
 .back {
+  position: sticky;
+  z-index: 2;
+  bottom: 0;
+  margin-top: 1rem;
+  padding-bottom: var(--bottom);
+  background: var(--black);
+}
+.back button {
   min-height: 2.75rem;
-  margin-top: auto;
-  padding-right: 1.5rem;
-  font-size: 1.0625rem;
-  font-weight: 600;
+  padding-right: 2rem;
+  font-size: var(--link);
+}
+.stage button {
   cursor: pointer;
-  text-underline-offset: 0.25em;
 }
 
 @media (hover: hover) {
-  .links a:hover,
-  .back:hover {
+  .stage :is(.menu, .line) a:hover,
+  .stage button:hover {
     text-decoration-line: underline;
+    text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.2em;
   }
 }
 
-/* Wide: the words stand beside the window, between its top and bottom edge. */
-@media (min-width: 48rem) {
+/* The stores of one release, two by two, so cover and links share a screen. */
+.stores {
+  grid-template-columns: auto auto;
+  justify-content: space-between;
+  column-gap: 1rem;
+}
+
+/* ── Pictures side by side ─────────────────────────────────────────── */
+
+.pair,
+.wall {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.25rem clamp(1rem, 5vw, 1.5rem);
+}
+.pair {
+  margin-top: 3rem;
+}
+.event + .event {
+  margin-top: 2.25rem;
+}
+
+/* ── Wide: the words stand beside the logo ─────────────────────────── */
+
+@media (min-width: 60rem), (min-width: 40rem) and (orientation: landscape) {
   .stage {
-    --w: clamp(18rem, 48svh, 27rem);
-    --center: calc(50vw - 7.75rem);
+    --words: 23rem;
+    --header: clamp(2rem, 6svh, 3rem);
+    --link: clamp(1.625rem, 4.4svh, 2.125rem);
+    --gap: clamp(1.75rem, 5vw, 3.75rem);
+    --w: min(clamp(18rem, 50svh, 27rem), 100svh - 2rem, 100vw - 2 * var(--edge) - var(--gap) - var(--words));
+    --col: calc(var(--w) + var(--gap) + var(--words));
+    --top: calc(50svh - max(var(--w), var(--header) + 6.25rem + var(--rows) * 2.75rem) / 2);
   }
-  .opening {
-    left: calc(var(--center) - var(--w) / 2);
-    top: calc(50svh - var(--w) / 2);
-  }
-  .side {
-    position: absolute;
-    left: calc(var(--center) + var(--w) / 2 + 3.75rem);
-    top: calc(50svh - var(--w) / 2);
-    width: 17rem;
+  .spread {
+    flex: none;
+    flex-direction: row;
+    align-items: flex-start;
     min-height: var(--w);
-    padding: 0;
   }
-  .socials,
+  .words {
+    align-self: stretch;
+  }
+  .room[data-room="discography"] {
+    padding-top: max(1.5rem, 8svh);
+  }
+  .wall {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3.5rem 2rem;
+  }
+  .pair {
+    gap: var(--gap);
+    margin-top: 5rem;
+  }
+  .stores {
+    grid-template-columns: auto;
+  }
   .back {
-    margin-bottom: -0.8rem;
+    margin-top: 1.5rem;
+    padding-top: 0.5rem;
   }
 }
 
-/* A phone on its side: use the full height. */
-@media (min-width: 48rem) and (max-height: 30rem) {
-  .stage {
-    --w: calc(100svh - 2rem);
+/* A phone on its side. */
+@media (min-width: 40rem) and (max-height: 30rem) {
+  .stores {
+    grid-template-columns: auto auto;
   }
 }
 
-/* ── Arrival: the logo comes up out of the dark, once ────────────── */
+/* ── Movement ──────────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: no-preference) {
   .logo {
     animation: appear 2200ms cubic-bezier(0.5, 0, 0.3, 1) 200ms backwards;
   }
-  .side {
-    animation: appear 900ms ease 250ms backwards;
+  .room {
+    animation: appear 500ms ease 200ms backwards;
   }
 }
 @keyframes appear {
@@ -184,9 +298,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .logo,
-  .picture,
-  .panel {
+  .logo {
     transition: none !important;
   }
 }

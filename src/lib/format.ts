@@ -6,3 +6,13 @@ export function isExternal(url: string) {
 export function linkTargetProps(url: string) {
   return isExternal(url) ? { target: "_blank", rel: "noopener noreferrer" } : {};
 }
+
+/** "2026-11-27" → "27 November 2026" */
+export function longDate(date: string) {
+  return new Date(`${date}T12:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}

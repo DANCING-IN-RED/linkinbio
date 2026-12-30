@@ -22,15 +22,19 @@ Requires Node 20+.
 
 ## Updating content
 
-The logo, two headers with their links, and the picture behind it. Two colours only.
-**DANCING IN RED** holds Music, Gatherings, The Inner Circle and Contact. **IN RED** holds Profile and Press Kit.
-Open `src/content/site.ts`:
+Two colours only: black and the logo's red. Open `src/content/site.ts`:
 
-- `releases`: Music. Newest first; the newest cover sits behind the logo. Put covers in `src/images/`.
-- `gatherings`: while this is empty, Gatherings is not in the menu. Add an event and it appears.
-- `innerCircle`, `pressKit`, `email`: The Inner Circle, Press Kit, Contact.
-- `inRed`: the duo's photo and profiles.
-- `socials`: the small icons.
+| To… | Change |
+| --- | --- |
+| add a release | copy a block in `releases` (newest first), put the cover in `src/images/` (WebP, about 800px) and import it at the top. `showIn: ["music"]` is the label's catalogue, `["discography"]` is IN RED's, on any label. Use both for an IN RED release on DANCING IN RED. |
+| change a streaming link | the `links` of that release |
+| add a gathering or a tour date | `gatherings` (events by the label) or `tourDates` (IN RED performances): `{ name: "…", date: "2027-02-14", venue: "…", city: "City, Country", link: { label: "Tickets", url: "https://…" } }`. `name` and `link` are optional. The menu item appears with the first date, and a date leaves by itself the day after. |
+| replace the press kit | in Google Drive, right-click the PDF → Manage versions → Upload new version: the link stays the same. For a different file, change `pressKit` and share the file with "Anyone with the link". |
+| change the email or the booking subject | `email`, `bookings` |
+| change the WhatsApp invite | `innerCircle` |
+| change photographs | replace the file in `src/images/` under the same name |
+| turn a menu item on or off | `menu` |
+| show or change the announcement | `featured` (`null` is off) |
 
 Only add real links. After a change, run `npm run build:pages`, commit and push.
 

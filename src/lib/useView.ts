@@ -1,10 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
-import { site } from "@/content/site";
 
-export type View = "music" | "gatherings" | "in-red";
-const views: View[] = ["music", "in-red", ...(site.gatherings.length ? (["gatherings"] as const) : [])];
+export type View = "music" | "gatherings" | "about" | "discography" | "tour-dates";
 
 const subscribe = (cb: () => void) => {
   window.addEventListener("hashchange", cb);
@@ -14,17 +12,15 @@ const subscribe = (cb: () => void) => {
     window.removeEventListener("popstate", cb);
   };
 };
-const read = (): View | null => {
-  const h = window.location.hash.slice(1) as View;
-  return views.includes(h) ? h : null;
-};
+const read = () => window.location.hash.slice(1).replace(/^in-red$/, "about"); // #in-red was About's first address
 
 /**
  * Which room is open, kept in the address (#music) so the phone's own back
  * gesture works and a room can be linked to directly.
  */
-export function useView() {
-  const view = useSyncExternalStore(subscribe, read, () => null);
+export function useView(rooms: View[]) {
+  const hash = useSyncExternalStore(subscribe, read, () => "");
+  const view = rooms.find((r) => r === hash) ?? null;
   const entered = useRef(false);
   const last = useRef<View | null>(null);
 
@@ -38,11 +34,12 @@ export function useView() {
   }, []);
 
   useEffect(() => {
-    if (view === last.current) return;
-    const target = view ? `[data-room="${view}"] h2` : `[data-open="${last.current}"]`;
-    document.querySelector<HTMLElement>(target)?.focus({ preventScroll: true });
-    window.scrollTo(0, 0);
-    last.current = view;
+    if (view !== last.current) {
+      const target = view ? `[data-room="${view}"] h2` : `[data-open="${last.current}"]`;
+      document.querySelector<HTMLElement>(target)?.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+      last.current = view;
+    }
     if (!view) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
     window.addEventListener("keydown", onKey);

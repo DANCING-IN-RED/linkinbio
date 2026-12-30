@@ -8,7 +8,7 @@ const jsonLd = JSON.stringify({
   name: site.name,
   url: site.url,
   email: site.email,
-  sameAs: site.socials.map((s) => s.url),
+  sameAs: Object.values(site.socials),
 }).replace(/</g, "\\u003c");
 
 export default function Page() {

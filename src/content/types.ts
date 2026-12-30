@@ -2,29 +2,54 @@ import type { StaticImageData } from "next/image";
 
 /** Shapes for the content in site.ts. */
 
-export type IconName = "instagram" | "spotify" | "soundcloud" | "beatport";
+export type Service = "instagram" | "spotify" | "appleMusic" | "youtubeMusic" | "soundcloud" | "beatport";
 
-export type Destination = { id: string; label: string; url: string };
+/** Real addresses only. Leave a service out and it is not shown. */
+export type Links = Partial<Record<Service, string>>;
 
 export type Picture = { image: StaticImageData; alt: string };
 
 export type Release = {
   title: string;
+  /** The official credit, as on the stores. */
   artist: string;
-  /** Shown as written, e.g. "27 November 2026". */
+  /** Year-month-day, e.g. "2026-11-27". */
   date: string;
+  /** Label catalogue number, shown in Music. */
+  catalogue?: string;
+  /** The tracks of an EP, or the compilation a track is on. */
+  note?: string;
   cover: Picture;
-  links: Destination[];
+  links: Links;
+  /** "music" = released by DANCING IN RED. "discography" = by IN RED, on any label. */
+  showIn: ("music" | "discography")[];
 };
 
-export type Gathering = {
-  name: string;
-  /** Shown as written, e.g. "14 February 2027, 22:00". */
-  when: string;
-  where: string;
-  /** e.g. { id: "tickets-002", label: "Tickets", url: "https://…" } */
-  link: Destination;
+/** A gathering or a tour date. It leaves the page by itself the day after. */
+export type Event = {
+  /** Name of the night. Optional for a tour date; the venue is shown instead. */
+  name?: string;
+  /** Year-month-day, e.g. "2027-02-14". */
+  date: string;
+  venue: string;
+  /** e.g. "San Diego, USA" */
+  city: string;
+  /** e.g. { label: "Tickets", url: "https://…" } */
+  link?: { label: string; url: string };
 };
+
+export type Artist = { name: string; photo?: Picture; links: Links };
+
+export type MenuItem =
+  | "music"
+  | "gatherings"
+  | "innerCircle"
+  | "contact"
+  | "about"
+  | "discography"
+  | "tourDates"
+  | "bookings"
+  | "pressKit";
 
 export type AnalyticsConfig =
   | { provider: "none" }
@@ -36,12 +61,22 @@ export type SiteConfig = {
   description: string;
   /** Address of the live page. */
   url: string;
-  releases: Release[];
-  gatherings: Gathering[];
+  menu: Record<MenuItem, boolean>;
+  featured: { label: string; url: string } | null;
   innerCircle: string;
-  inRed: { members: string; photo: Picture; links: Destination[] };
-  pressKit: string;
   email: string;
-  socials: (Destination & { icon: IconName })[];
+  bookings: { email: string; subject: string };
+  pressKit: string;
+  socials: Links;
+  releases: Release[];
+  gatherings: Event[];
+  tourDates: Event[];
+  about: {
+    photo: Picture;
+    biography: string[];
+    links: Links;
+    live?: { label: string; url: string };
+    artists: Artist[];
+  };
   analytics: AnalyticsConfig;
 };
